@@ -48,6 +48,24 @@ Missing constraint rule definition. A dataentry schema has been configured to us
 Either define the constraint rule inside the Forms.Constraints object, or correct the dataentry schema.
 
 ## 6
+Missing `name` in validation rule schema. Inside the DataEntry schema object, a validation rule has been defined as an object, but its `name` is missing or falsy.
+
+**How to resolve:**
+Correct the DataEntry schema validation definition for the property that is causing the exception.
+Example of wrong configuration:
+```javascript
+exampleProperty: {
+  validation: [{ namez: "remote", params: [function () { ... }]}]
+}
+```
+Example of proper configuration:
+```javascript
+exampleProperty: {
+  validation: [{ name: "remote", params: [function () { ... }]}]
+}
+```
+
+## 7
 Missing promise provider. This error is specific to the `remote` validation rule, which is defined among the basic validation rules. The cause of the error is that the `remote` validation rule has been used without defining the function that returns a Promise.
 
 **How to resolve:**
