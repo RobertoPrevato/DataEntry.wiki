@@ -3,10 +3,31 @@ This page describes all exception raised by the DataEntry library. The reasons f
 2. enforce longer descriptions written comfortably in the GitHub wiki, rather than trying to guess which combination in the code is best to communicate the root cause of an error
 
 ## 1
-Missing implementation of Promise.
+Missing implementation of Promise. The DataEntry library requires either the ES6 Promise objects to be implemented by the browser, or a polyfill to be loaded.
+
+**How to resolve:**
+For browsers that do not implement native Promise objects yet, download a ES6 compatible polyfill. The DataEntry library has been tested with: [https://github.com/stefanpenner/es6-promise](https://github.com/stefanpenner/es6-promise).
+
+Example of fallback:
+```html
+  <script>
+    (function () {
+      if (!window.Promise) {
+        var head = document.getElementsByTagName("head")[0];
+        var a = document.createElement("script");
+        a.type = "text/javascript";
+        a.src = "scripts/libs/polyfills/es6-promise.min.js";
+        head.appendChild(a);
+      }
+    })();
+  </script>
+```
 
 ## 2
-Missing implementation of i18n.
+Missing implementation of i18n. The DataEntry library requires a library to implement client side localization of error messages.
+
+**How to resolve:**
+Load one of the supported libraries for client side localization, before to load the dataentry library. Refer to the dedicated wiki page for further information: [Implementing localization](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-localization).
 
 ## 3
 Missing validation rule definition. A dataentry schema has been configured to use a validation rule, which is not defined inside the Forms.Validation.Rules object.
