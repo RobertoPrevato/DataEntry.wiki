@@ -106,3 +106,34 @@ Invalid parameter: fields must be an array of strings. This function is specific
 When specifying a parameter for the fields to be validated, possible values are:
 * an array of strings representing names of properties
 * a function returning an array of strings representing names of properties
+
+## 10
+Missing `element` in the function scope. This exception may happen, for example, when calling the validate function over an instance of DataEntry that has been already disposed.
+
+**How to resolve:**
+Avoid calling a function when the conditions for its functionality are missing.
+
+## 11
+Missing `schema` in the function scope. This exception may happen, for example, when calling the validate function over an instance of DataEntry whose `schema` has been deleted, or set to a falsy value.
+
+**How to resolve:**
+Avoid calling a function when the conditions for its functionality are missing. Verify why the scope is missing when the function is called.
+
+## 12
+Missing `name` in the function scope. This exception may happen, for example, when calling the validateField function over an instance of DataEntry without passing a proper property name.
+
+**How to resolve:**
+Verify why a name parameter is missing when the function is called.
+
+## 13
+Cannot validate the field, because the schema object does not contain its definition or its validation definition.
+
+**How to resolve:**
+Verify that the field that is being validated, has a validation schema defined inside the dataentry schema.
+
+## 14
+Invalid validation rule definition. This exception is thrown, when a validation rule is not defined as a string (representing the name of a validation rule), nor as an object. For example, this exception is raised if a validation rule is defined as an instance of RegExp.
+
+**How to resolve:**
+Correct the configuration of the dataentry schema.
+
