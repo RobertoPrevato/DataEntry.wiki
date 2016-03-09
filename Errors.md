@@ -83,10 +83,10 @@ Invalid parameters for DataEntry constructor. This exception is raised if invali
 * missing schema
 
 **How to resolve:**
-Instantiate a DataEntry passing the required options:
+Instantiate a DataEntry passing the required options, for example:
 ```javascript
 var dataentry = new Forms.DataEntry({
-  element: document.getElementById("test-form"),
+  element: document.getElementById("form"),
   schema: {
     name: {
       validation: ["required"],
