@@ -76,3 +76,33 @@ exampleProperty: {
 }
 ```
 
+## 8
+Invalid parameters for DataEntry constructor. This exception is raised if invalid parameters are passed to the constructor of a DataEntry object, it can be caused by one of these situations:
+* missing options (i.e. null, undefined or falsy object passed to the constructor function)
+* missing element
+* missing schema
+
+**How to resolve:**
+Instantiate a DataEntry passing the required options:
+```javascript
+var dataentry = new Forms.DataEntry({
+  element: document.getElementById("test-form"),
+  schema: {
+    name: {
+      validation: ["required"],
+      format: ["cleanSpaces"]
+    },
+    year: {
+      validation: ["required", { name: "integer", params: [{ min: 1900, max: 2015 }] }]
+    }
+  }
+});
+```
+
+## 9
+Invalid parameter: fields must be an array of strings. This function is specific to the `validate` function of the DataEntry prototype.
+
+**How to resolve:**
+When specifying a parameter for the fields to be validated, possible values are:
+* an array of strings representing names of properties
+* a function returning an array of strings representing names of properties
