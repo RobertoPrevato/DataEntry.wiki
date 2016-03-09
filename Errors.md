@@ -47,3 +47,14 @@ Missing constraint rule definition. A dataentry schema has been configured to us
 **How to resolve:**
 Either define the constraint rule inside the Forms.Constraints object, or correct the dataentry schema.
 
+## 6
+Missing promise provider. This error is specific to the `remote` validation rule, which is defined among the basic validation rules. The cause of the error is that the `remote` validation rule has been used without defining the function that returns a Promise.
+
+**How to resolve:**
+Define the function that returns the Promise object, for the `remote` validation rule configured in the DataEntry schema:
+```javascript
+exampleProperty: {
+  validation: [{ name: "remote", params: [function () { ... }]}]
+}
+```
+
