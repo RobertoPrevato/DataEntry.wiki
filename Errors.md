@@ -7,3 +7,9 @@ Missing implementation of Promise.
 
 ## 2
 Missing implementation of i18n.
+
+## 3
+Missing validation rule definition. A dataentry schema has been configured to use a validation rule, which is not defined inside the Forms.Validation.Rules variable.
+**How to resolve:**
+Either define the validation rule inside the Forms.Validation.Rules object, or correct the dataentry schema.
+
