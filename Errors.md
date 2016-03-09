@@ -1,6 +1,6 @@
 This page describes all exception raised by the DataEntry library. The reasons for managing raised exceptions as error codes with links to the GitHub wiki, rather than human readable messages, being:
-1. keep the minified code as light as possible
-2. enforce longer descriptions written comfortably in the GitHub wiki, rather than trying to guess which combination in the code is best to communicate the root cause of an error
+* keep the minified code as light as possible.
+* implement better descriptions written comfortably in the GitHub wiki, rather than trying to guess which combination of words is best in code, to communicate the root cause of an error.
 
 ## 1
 Missing implementation of Promise. The DataEntry library requires either the ES6 Promise objects to be implemented by the browser, or a polyfill to be loaded.
