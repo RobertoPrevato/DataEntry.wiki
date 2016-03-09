@@ -9,7 +9,17 @@ Missing implementation of Promise.
 Missing implementation of i18n.
 
 ## 3
-Missing validation rule definition. A dataentry schema has been configured to use a validation rule, which is not defined inside the Forms.Validation.Rules variable.
+Missing validation rule definition. A dataentry schema has been configured to use a validation rule, which is not defined inside the Forms.Validation.Rules object.
 **How to resolve:**
 Either define the validation rule inside the Forms.Validation.Rules object, or correct the dataentry schema.
+
+## 4
+Missing formatting rule definition. A dataentry schema has been configured to use a formatting rule, which is not defined inside the Forms.Formatting.Rules object.
+**How to resolve:**
+Either define the formatting rule inside the Forms.Formatting.Rules object, or correct the dataentry schema.
+
+## 5
+Missing constraint rule definition. A dataentry schema has been configured to use a constraint rule, which is not defined inside the Forms.Constraints object.
+**How to resolve:**
+Either define the constraint rule inside the Forms.Constraints object, or correct the dataentry schema.
 
