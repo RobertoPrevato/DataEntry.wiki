@@ -3,4 +3,4 @@
 * How to [implement localization of error messages](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-localization).
 * How to [implement validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules).
 * [Raised errors](https://github.com/RobertoPrevato/DataEntry/wiki/Errors).
-* [Live demo](http://ugrose.com/content/demos/dataentry/index.html)
+* [Demos](https://github.com/RobertoPrevato/DataEntry/wiki/Demos).
