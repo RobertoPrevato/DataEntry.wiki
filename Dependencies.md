@@ -1,3 +1,6 @@
+* A library to implement client side localization: i18n-js or I.js
+* Promise native object
+
 The DataEntry widget has been written as a re-design of a [previous library](https://github.com/RobertoPrevato/jQuery-DataEntry) that depended upon both Lodash and jQuery, and was using the Deferred object from jQuery. 
 
 The main objectives of the new library were:
