@@ -14,7 +14,8 @@ First, load the i.js library, in the desired way, for example:
 ```html
   <script src="scripts/libs/i.js"></script>
 ```
-Then, make sure that its **regional** object is extended with the required texts (and cultures):
+Then, make sure that its **regional** object is extended with the required texts and cultures:
+_(Example using Lodash: _ global variable)_
 ```js
 _.extend(I.regional, {
   
@@ -45,7 +46,8 @@ First, load the i18n-js library, in the desired way, for example:
   </script>
 ```
 
-Then, make sure that its **translations** object is extended with the required texts (and cultures):
+Then, make sure that its **translations** object is extended with the required texts and cultures:
+_(Example using Lodash: _ global variable)_
 ```js
 _.extend(I18n.translations, {
   
@@ -64,4 +66,3 @@ _.extend(I18n.translations, {
   }
 });
 ```
-
