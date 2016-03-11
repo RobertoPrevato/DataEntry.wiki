@@ -137,3 +137,9 @@ Invalid validation rule definition. This exception is thrown, when a validation 
 **How to resolve:**
 Correct the configuration of the dataentry schema.
 
+## 15
+Missing dataentry `context`, or missing `context.dataentryObjectGetter` function. This exception is specific to the ContextHarvester constructor. When using a ContextHarvester (i.e. object that read values from a given object, matching the names of properties defined in validation schema with the properties of the given context), it is necessary to define a function in the dataentry context, that returns the object from which values must be read.
+
+**How to resolve:**
+Define the dataentry context, and the `dataentryObjectGetter` function inside the context.
+
