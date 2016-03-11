@@ -1,5 +1,6 @@
 The DataEntry widget can be integrated with React.js components.
-Example with base Form component defined using ES6 code:
+
+Example of base Form component defined using ES6 code:
 ```js
 /**
  * Reusable form component, with validation strategy implemented using DataEntry
