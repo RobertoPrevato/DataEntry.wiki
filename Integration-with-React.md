@@ -128,7 +128,7 @@ class FormExample extends BaseForm {
         </form>
         <hr />
         <ul>
-          <li><a href="https://github.com/RobertoPrevato/jQuery-DataEntry">Validation plugin source code</a></li>
+          <li><a href="https://github.com/RobertoPrevato/DataEntry">Validation library source code</a></li>
         </ul>
       </div>);
   }
