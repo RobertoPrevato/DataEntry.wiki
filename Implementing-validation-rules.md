@@ -101,3 +101,26 @@ The custom validation rule can then be used inside validation schemas:
     }
   }
 ```
+
+## Example: email validation rule
+This example shows how to implement an email validation rule:
+```javascript
+
+    var getError = Forms.Validation.GetError, localizeError = Forms.Validation.LocalizeError;
+    var S = Forms.Utils.String;
+    //add email validation rule:
+    Forms.Validation.Rules.email = {
+      fn: function (field, value, forced) {
+        if (!value) return true;
+        //validate trimmed value
+        value = S.trim(value);
+        var limit = 40;
+        var rx = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        if (!value.match(rx) || value.length > limit) {
+          return getError(localizeError("invalidEmail"), arguments);
+        }
+        return true;
+      }
+    };
+
+```
