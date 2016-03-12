@@ -5,7 +5,7 @@
 * [Formatting](https://github.com/RobertoPrevato/DataEntry/wiki/Formatting).
 * [Constraints](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints).
 * [Defining a custom constraint](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints#define-a-custom-constraint).
-* [How to pass parameters to functions](https://github.com/RobertoPrevato/DataEntry/wiki/Passing-parameters).
+* [How to pass parameters to validation and formatting functions](https://github.com/RobertoPrevato/DataEntry/wiki/Passing-parameters).
 * [Raised errors](https://github.com/RobertoPrevato/DataEntry/wiki/Errors).
 * [Demos](https://github.com/RobertoPrevato/DataEntry/wiki/Demos).
 * [Reading values from a context](https://github.com/RobertoPrevato/DataEntry/wiki/Reading-values-from-context).
