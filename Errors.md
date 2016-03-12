@@ -144,10 +144,10 @@ Missing dataentry `context`, or missing `context.dataentryObjectGetter` function
 Define the dataentry context, and the `dataentryObjectGetter` function inside the context.
 
 ## 16
-Missing `name` in formatting rule schema. Inside the DataEntry schema object, a formatting rule has been defined as an object, but its `name` is missing or falsy.
+Missing `name` in formatting/constrating rule schema. Inside the DataEntry schema object, a formatting or a constraint rule has been defined as an object, but its `name` is missing or falsy.
 
 **How to resolve:**
-Correct the DataEntry schema validation definition for the property that is causing the exception.
+Correct the DataEntry schema rule definition for the property that is causing the exception.
 Example of wrong configuration:
 ```javascript
 exampleProperty: {
