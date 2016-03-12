@@ -1,5 +1,5 @@
 Every validation and formatting rule can receive custom parameters, defined in the dataentry schema. To do so, define the validation or formatting rules using objects, instead of strings.
-This example shows how to configure a validation rule to receive a custom parameter, and without:
+This example shows how to configure a validation rule to receive a custom parameter:
 
 ```javascript
     var dataentry = new Forms.DataEntry({
