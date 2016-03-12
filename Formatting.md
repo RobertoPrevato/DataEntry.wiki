@@ -40,7 +40,10 @@ If the DataEntry `allowImplicitFormat` option is true, then formatting rules are
           validation: ["phone"]//the field will accept only integers
         },
 ```
-And a `phone` formatting rule was defined:
+And a `phone` formatting rule is defined inside the `Forms.Formatting.Rules` object.
+
+### Define a custom format rule
+This example shows how to implement a custom format rule, for a phone number supporting country prefix:
 ```javascript
     var setValue = Forms.Formatting.SetValue;
 
@@ -82,4 +85,34 @@ If the DataEntry `allowImplicitFormat` option is true, then pre formatting rules
         year: {
           validation: ["integer"]//a preformatting rule is defined for "integer"
         },
+```
+
+### Define a custom pre-format rule
+This example shows how to implement a custom pre-format rule, to remove leading zeros from a value:
+```javascript
+    var setValue = Forms.Formatting.SetValue;
+    
+    Forms.Formatting.Rules["zero-fill"] = {
+      fn: function (field, value) {
+        if (!value) return;
+        var ml = field.getAttribute("maxlength");
+        if (!ml) throw "maxlength is required for the zero-fill formatter";
+
+        var l = parseInt(ml), original = value;
+        while (value.length < l) {
+          value = "0" + value;
+        }
+        if (original !== value) {
+          setValue(field, value);
+        }
+      }
+    };
+
+    Forms.Formatting.PreRules["zero-unfill"] = {
+      fn: function (field, value) {
+        if (!value) return;
+        if (/^0+/.test(value))
+          setValue(field, value.replace(/^0+/, ""));
+      }
+    };
 ```
