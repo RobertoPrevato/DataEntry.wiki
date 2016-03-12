@@ -80,7 +80,7 @@ First, validation rules must be implemented for the `email` and `phone` fields, 
 Once validation rules are defined inside the `Forms.Validation.Rules` object, they can be reused in any form, by declaring an instance of `Forms.DataEntry` object that includes them it in its schema:
 
 ```javascript
-    //declare the dataentry
+    //declare a dataentry for the above form
     var dataentry = new Forms.DataEntry({
       element: document.getElementById("example-form"),
       schema: {
@@ -118,3 +118,11 @@ The instance of dataentry offers a `validate` function, that returns an ES6 Prom
      //an exception happened while applying validation logic, TODO: handle this situation
    });
 ```
+
+### Disposing of a DataEntry
+Once a dataentry is not useful anymore (for example, when replacing a view with another HTML view), it should be disposed:
+```javascript
+   dataentry.dispose();
+```
+
+Disposing a dataentry removes its reference to a DOM element; removes all event handlers that were attached to the element and other objects used internally for validating and formatting.
