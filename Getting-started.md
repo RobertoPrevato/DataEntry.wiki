@@ -101,6 +101,20 @@ Once validation rules are defined inside the `Forms.Validation.Rules` object, th
       }
     });
 ```
-
 The validation schema is matched to input by their `name` property. This is intentional because it follows the standard HTML: [many input fields can have the same name](http://ugrose.com/content/demos/dataentry/multiple-fields.html) (representing the same kind of data).
 The instance of DataEntry takes care of registering event handlers to fields, to handle validation, formatting and constraints, and displaying of error messages.
+
+The instance of dataentry offers a `validate` function, that returns an ES6 Promise object describing the result of the validation process:
+```javascript
+   dataentry.validate().then(function (data) {
+     if (data.valid) {
+       //the validation succeeded
+       console.log(data.values);
+     } else {
+       //the validation failed (the dataentry already took care of displaying error messages)
+       console.log(data.errors);
+     }
+   }, function () {
+     //an exception happened while applying validation logic, TODO: handle this situation
+   });
+```
