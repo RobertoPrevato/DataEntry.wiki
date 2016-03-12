@@ -1,4 +1,6 @@
-The DataEntry library offers a strategy to implement: formatting rules to be applied on values after successful validation, and pre-formatting rules to be applied upon field focus (i.e. when the user starts to edit a field).
+The DataEntry library offers a strategy to implement:
+* formatting rules to be applied on values after successful validation
+* pre-formatting rules to be applied upon field focus (i.e. when the user starts to edit a field).
 
 ## Formatting rules
 Formatting rules in the DataEntry library are functions that are called after successful validation of a field (upon `blur`), to format a valid value inputted by the user.
