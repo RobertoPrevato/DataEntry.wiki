@@ -2,6 +2,8 @@ The DataEntry library offers a strategy to implement:
 * formatting rules to be applied on values after successful validation
 * pre-formatting rules to be applied upon field focus (i.e. when the user starts to edit a field).
 
+[Demo: example of zero-fill formatting rules.](http://ugrose.com/content/demos/dataentry/formatting-rules.html).
+
 ## Formatting rules
 Formatting rules in the DataEntry library are functions that are called after successful validation of a field (upon `blur`), to format a valid value inputted by the user.
 
