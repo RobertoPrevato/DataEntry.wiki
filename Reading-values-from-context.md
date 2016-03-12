@@ -32,7 +32,8 @@ For example, with Knockout:
       }
     });
 ```
-The [Knockout example](http://ugrose.com/content/demos/dataentry/knockout.html) includes this logic.
+The ContextHarvester reads the values for each property that requires validation or formatting (e.g. each property described in the schema) by matching the names of the properties. It automatically unwrap the values that are functions, to support libraries using the `observable pattern`, like Knockout.
+As a side note, the [Knockout example](http://ugrose.com/content/demos/dataentry/knockout.html) includes this logic.
 
 That said, the DataEntry still manipulates the fields for formatting purpose (if formatting is enabled and used), and when changing their values triggers a `change` event on the fields, so that libraries like Angular and Knockout can update the model as a consequence. If formatting is undesired for this reason, it can be disabled globally by:
 * disabling implicit format (code below)
