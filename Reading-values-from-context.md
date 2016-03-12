@@ -3,7 +3,7 @@ This is why the DataEntry library offers two different ways to read values from 
 * a `DomHarvester`, which reads values from the HTML elements
 * a `ContextHarvester`, which reads values from a context
 
-By default, the DataEntry library utilizes the DomHarvester, but it's possible to configure it read values from a context this way:
+By default, the DataEntry library utilizes the DomHarvester, but it's possible to configure it to read values from a context, this way:
 ```javascript
 Forms.DataEntry.prototype.harvesterType = Forms.Harvesting.ContextHarvester;
 ```
