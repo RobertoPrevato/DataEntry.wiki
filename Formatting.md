@@ -1,4 +1,4 @@
-
+The DataEntry library offers a strategy to implement: formatting rules to be applied on values after successful validation, and pre-formatting rules to be applied upon field focus (i.e. when the user starts to edit a field).
 
 ## Formatting rules
 Formatting rules in the DataEntry library are functions that are called after successful validation of a field (upon `blur`), to format a valid value inputted by the user.
@@ -20,7 +20,7 @@ Formatting rules can be defined:
 * explicitly
 * implicitly
 
-## Explicit formatting
+### Explicit formatting
 Formatting can be declared explicitly inside each dataentry schema, for example:
 ```javascript
       schema: {
@@ -30,7 +30,7 @@ Formatting can be declared explicitly inside each dataentry schema, for example:
         }
 ```
 
-## Implicit formatting
+### Implicit formatting
 If the DataEntry `allowImplicitFormat` option is true, then formatting rules are implicitly set when a validation rule has a name that matches the name of a formatting rule. For example:
 ```javascript
       schema: {
@@ -61,7 +61,7 @@ Pre-formatting rules can be defined:
 * explicitly
 * implicitly
 
-## Explicit pre formatting
+### Explicit pre formatting
 Formatting can be declared explicitly inside each dataentry schema, for example:
 ```javascript
       schema: {
@@ -73,7 +73,7 @@ Formatting can be declared explicitly inside each dataentry schema, for example:
 ```
 Where "zero-fill" is defined inside the `Forms.Formatting.Rules` object, and "zero-unfill" is defined inside the `Forms.Formatting.PreRules` object.
 
-## Implicit pre formatting
+### Implicit pre formatting
 If the DataEntry `allowImplicitFormat` option is true, then pre formatting rules are implicitly set when a validation rule has a name that matches the name of a pre-formatting rule. For example:
 ```javascript
       schema: {
