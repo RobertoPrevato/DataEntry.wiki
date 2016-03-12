@@ -44,7 +44,7 @@ Imagine to have an html view like this:
       </fieldset>
 
       <fieldset class="buttons">
-        <button class="submit btn">Validate form</button>
+        <button class="submit btn">Save</button>
       </fieldset>
     </form>
 ```
