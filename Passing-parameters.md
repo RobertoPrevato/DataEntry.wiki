@@ -16,7 +16,7 @@ This example shows how to configure a validation rule to receive a custom parame
 Similarly, it is possible to pass parameters to formatting rules, for example:
 
 ```javascript
-   var setValue = Forms.Formatting.SetValue;
+    var setValue = Forms.Formatting.SetValue;
 
     Forms.Formatting.Rules["zero-fill"] = {
       fn: function (field, value, length) {
