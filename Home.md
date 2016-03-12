@@ -1,6 +1,7 @@
 # DataEntry wiki
 * [Dependencies](https://github.com/RobertoPrevato/DataEntry/wiki/Dependencies).
 * [Getting started](https://github.com/RobertoPrevato/DataEntry/wiki/Getting-started).
+* [ES6 Promise based validation](https://github.com/RobertoPrevato/DataEntry/wiki/Promise-based-validation).
 * How to [implement localization of error messages](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-localization).
 * How to [implement validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules).
 * [Formatting](https://github.com/RobertoPrevato/DataEntry/wiki/Formatting).
