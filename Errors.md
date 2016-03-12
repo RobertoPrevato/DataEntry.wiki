@@ -55,7 +55,7 @@ Correct the DataEntry schema validation definition for the property that is caus
 Example of wrong configuration:
 ```javascript
 exampleProperty: {
-  validation: [{ namez: "remote", params: [function () { ... }]}]
+  validation: [{ namez: "remote", params: [function () { ... }]}] // WRONG
 }
 ```
 Example of proper configuration:
@@ -143,3 +143,20 @@ Missing dataentry `context`, or missing `context.dataentryObjectGetter` function
 **How to resolve:**
 Define the dataentry context, and the `dataentryObjectGetter` function inside the context.
 
+## 16
+Missing `name` in formatting rule schema. Inside the DataEntry schema object, a formatting rule has been defined as an object, but its `name` is missing or falsy.
+
+**How to resolve:**
+Correct the DataEntry schema validation definition for the property that is causing the exception.
+Example of wrong configuration:
+```javascript
+exampleProperty: {
+  format: [{ namez: "examplename", params: [function () { ... }]}] // WRONG
+}
+```
+Example of proper configuration:
+```javascript
+exampleProperty: {
+  format: [{ name: "examplename", params: [function () { ... }]}]
+}
+```
