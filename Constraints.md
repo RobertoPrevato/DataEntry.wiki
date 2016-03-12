@@ -3,8 +3,7 @@ An example of constraint, is one that doesn't allow to input letters (/[a-zA-Z]/
 
 By default, the DataEntry object allows to define implicit constraints, that is:
 * if a validation rule is specified for a property
-* and a constraints with the same name is defined inside the object `Forms.Constraints`
-Then the constraints function is automatically registered to the keypress event on the fields whose `name` property matches the property name.
+* and a constraints with the same name is defined inside the object `Forms.Constraints`, then the constraints function is automatically registered to the keypress event on the fields whose `name` property matches the property name.
 
 If this behavior is undesired, it can be disabled globally by configuration:
 ```javascript
