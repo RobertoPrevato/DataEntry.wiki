@@ -13,3 +13,34 @@ This example shows how to configure a validation rule to receive a custom parame
           validation: ["required"]// the `required` validation function is called without parameters
         },
 ```
+
+Similarly, it is possible to pass parameters to formatting rules, for example:
+
+```javascript
+   var setValue = Forms.Formatting.SetValue;
+
+    Forms.Formatting.Rules["zero-fill"] = {
+      fn: function (field, value, length) {
+        //NB: the length parameter comes from the dataentry schema (see below)
+        if (!value) return;
+        var original = value;
+        while (value.length < length) {
+          value = "0" + value;
+        }
+        if (original !== value) {
+          setValue(field, value);
+        }
+      }
+    };
+
+    //declare the dataentry
+    var dataentry = new Forms.DataEntry({
+      element: document.getElementById("example-form"),
+      schema: {
+        zero: {
+          validation: ["required"],
+          format: [{ name: "zero-fill", params: 10 }]
+        }
+      }
+    });
+```
