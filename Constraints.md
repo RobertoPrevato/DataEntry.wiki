@@ -26,7 +26,7 @@ Constraints can be declared explicitly inside each dataentry schema, for example
 ```
 
 ## Implicit constraints
-If the DataEntry `allowImplicitConstraints` option is true, then constraints are implicitly set when a validation rule has a name that matches the name of a constratint. For example:
+If the DataEntry `allowImplicitConstraints` option is true, then constraints are implicitly set when a validation rule has a name that matches the name of a constraint. For example:
 ```javascript
       schema: {
         year: {
