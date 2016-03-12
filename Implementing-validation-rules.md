@@ -1,3 +1,7 @@
+The DataEntry widget expects:
+* the concrete implementation of validation logic to be contained in the `Forms.Validation.Rules` object
+* the validation rules for each field/property to be defined in specific instances of `Forms.DataEntry` objects
+
 * [Dynamic validation](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
 * [Defining custom validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
 * [Defining AJAX validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
@@ -5,7 +9,7 @@
 * [Example: phone validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-phone-validation-rule)
 
 ### Dynamic validation
-To implement dynamic validation, define the validation as a function that returns validation rules.
+To implement dynamic validation rules, define the validation as a function that returns validation rules.
 ```js
   /* dataentry schema */
   schema: {
