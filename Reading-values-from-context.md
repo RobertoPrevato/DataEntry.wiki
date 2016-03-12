@@ -41,3 +41,18 @@ That said, the DataEntry still manipulates the fields for formatting purpose (if
 ```javascript
 DataEntry.prototype.defaults.allowImplicitFormat = false;
 ```
+
+## Specify a value getter for a specific property
+Another option is to specify a value getter function for a specific property in the dataentry schema, for example:
+```javascript
+      schema: {
+        name: {
+          validation: ["required"],
+          format: ["cleanSpaces"],
+          valueGetter: function () {
+            //this function is called in the context specified for the dataentry
+            //for example, the model in Knockout or the scope in Angular 1.x
+            return this.person.name;
+          }
+        },
+```
