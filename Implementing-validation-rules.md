@@ -1,6 +1,8 @@
 * [Dynamic validation](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
 * [Defining custom validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
 * [Defining AJAX validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
+* [Example: email validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-email-validation-rule)
+* [Example: phone validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-phone-validation-rule)
 
 ### Dynamic validation
 To implement dynamic validation, define the validation as a function that returns validation rules.
@@ -103,7 +105,7 @@ The custom validation rule can then be used inside validation schemas:
 ```
 
 ## Example: email validation rule
-This example shows how to implement an email validation rule:
+This example shows how to implement an email address validation rule:
 ```javascript
 
     var getError = Forms.Validation.GetError, localizeError = Forms.Validation.LocalizeError;
@@ -123,4 +125,20 @@ This example shows how to implement an email validation rule:
       }
     };
 
+```
+
+## Example: phone validation rule
+This example shows how to implement a phone number validation rule:
+```javascript
+    var getError = Forms.Validation.GetError, localizeError = Forms.Validation.LocalizeError;
+    var S = Forms.Utils.String;
+
+    Forms.Validation.Rules.phone = {
+      fn: function (field, value) {
+        if (!value) return true;
+        if (!/^\s*\+?[0-9\s]+$/.test(value))
+          return getError(localizeError("invalidPhone"), arguments);
+        return true;
+      }
+    };
 ```
