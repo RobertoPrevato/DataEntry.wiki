@@ -6,8 +6,7 @@ This example shows how to configure a validation rule to receive a custom parame
       element: document.getElementById("test-form"),
       schema: {
         name: {
-          validation: [{ name: "required", params: { foo: 222 } }],// the `required` validation function is called with the given option
-          format: ["cleanSpaces"]
+          validation: [{ name: "required", params: { foo: 222 } }]// the `required` validation function is called with the given option
         },
         "favored-food": {
           validation: ["required"]// the `required` validation function is called without parameters
