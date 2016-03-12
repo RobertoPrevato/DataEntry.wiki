@@ -7,9 +7,9 @@ To achieve this objective, the DataEntry library is designed to:
 This is both to avoid code repetition and to avoid tedious operations like implementing the fields decoration in every single view, which doesn't scale well when many people work on different parts of an application.
 
 ## Validation
-The DataEntry library implements this model:
-* the concrete validation functions are contained in a global variable: `Forms.Validation.Rule`
-* each instance of `Forms.DataEntry` has a schema that defines which validation rules should be applied for those properties that require validation
+The DataEntry library is designed to:
+* keep the concrete validation functions in a global variable: `Forms.Validation.Rule`
+* require each instance of `Forms.DataEntry` to have a schema that defines validation rules by property
 
 ### Example: implementation of validation rules
 This example shows how validation can be implemented using the DataEntry widget.
@@ -101,3 +101,6 @@ Once validation rules are defined inside the `Forms.Validation.Rules` object, th
       }
     });
 ```
+
+The validation schema is matched to input by their `name` property. This is intentional because it follows the standard HTML: [many input fields can have the same name](http://ugrose.com/content/demos/dataentry/multiple-fields.html) (representing the same kind of data).
+The instance of DataEntry takes care of registering event handlers to fields, to handle validation, formatting and constraints, and displaying of error messages.
