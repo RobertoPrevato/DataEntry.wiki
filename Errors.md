@@ -132,7 +132,7 @@ Cannot validate the field, because the schema object does not contain its defini
 Verify that the field that is being validated, has a validation schema defined inside the dataentry schema.
 
 ## 14
-Invalid validation rule definition. This exception is thrown, when a validation rule is not defined as a string (representing the name of a validation rule), nor as an object. For example, this exception is raised if a validation rule is defined as an instance of RegExp.
+Invalid rule definition. This exception is thrown, when a validation/formatting/constratint rule is not defined as a string (representing the name of a rule), nor as an object with a `name` property. For example, this exception is raised if a validation rule is defined as an instance of RegExp.
 
 **How to resolve:**
 Correct the configuration of the dataentry schema.
