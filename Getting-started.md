@@ -4,7 +4,7 @@ To achieve this objective, the DataEntry library is designed to:
 * allow the definition of validation and formatting schemas in a declarative way
 * unify the code that decorates the fields, marking them in "valid", or "invalid" state
 
-This is both to avoid code repetition and to avoid tedious operations like implementing the fields decoration in every single view, that don't scale well when different people work on different parts of an application.
+This is both to avoid code repetition and to avoid tedious operations like implementing the fields decoration in every single view, which doesn't scale well when many people work on different parts of an application.
 
 ## Validation
 The DataEntry library implements this model:
