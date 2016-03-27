@@ -1,3 +1,4 @@
+The DataEntry widget requires:
 * A library to implement client side localization: i18n-js or I.js
 * Promise native object or a ES6 Promise compatible polyfill
 
