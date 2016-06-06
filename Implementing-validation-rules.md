@@ -13,7 +13,6 @@ To implement dynamic validation rules, define the validation as a function that 
       //This validation is dynamic
       validation: function () {
         //the function is called in the context of the scope (Angular); or model (Knockout); or form element (basic plugin usage)
-        var rules = [];
         if (someCondition)
           return ["required"];
         //otherwise:
