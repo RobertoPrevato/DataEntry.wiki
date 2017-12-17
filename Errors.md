@@ -165,8 +165,20 @@ Missing context for ContextDecorator.
 **How to resolve:**
 Either provide a `context` for the instance of DataEntry, or specify an object that should be modified by the ContextDecorator, using `validationContext` option.
 
-## 17
+## 18
 Missing context for ContextHarvester.
 
 **How to resolve:**
 Either provide a `context` for the instance of DataEntry.
+
+## 19
+DOM contains input elements with same name but different type of input. This is not supported by the library.
+
+Example of wrong configuration:
+```html
+<input type="radio" name="foo" />
+<input type="text" name="foo" />
+```
+
+**How to resolve:**
+Input with different types should have a different name. Only groups of input elements with the same type, when the same name is used, are supported (e.g. groups of checkboxes or radio buttons with the same name).
