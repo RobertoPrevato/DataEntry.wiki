@@ -169,7 +169,7 @@ Either provide a `context` for the instance of DataEntry, or specify an object t
 Missing context for ContextHarvester.
 
 **How to resolve:**
-Either provide a `context` for the instance of DataEntry.
+Either provide a `context` for the instance of DataEntry, or specify an object that should be modified by the ContextDecorator, using `sourceObject` option.
 
 ## 19
 DOM contains input elements with same name but different type of input. This is not supported by the library.
