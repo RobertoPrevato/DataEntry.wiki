@@ -182,3 +182,9 @@ Example of wrong configuration:
 
 **How to resolve:**
 Input with different types should have a different name. Only groups of input elements with the same type, when the same name is used, are supported (e.g. groups of checkboxes or radio buttons with the same name).
+
+## 20
+Missing element for DataEntry and DomBinder.
+
+**How to resolve:**
+Provide an HTML element for the instance of DataEntry. Make sure that the element exists when passed as argument to DataEntry constructor's options.
