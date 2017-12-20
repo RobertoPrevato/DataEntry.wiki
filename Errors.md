@@ -188,3 +188,9 @@ Missing element for DataEntry and DomBinder.
 
 **How to resolve:**
 Provide an HTML element for the instance of DataEntry. Make sure that the element exists when passed as argument to DataEntry constructor's options.
+
+## 21
+Invalid `validationTarget` for ContextDecorator: the object is the same dataentry context.
+
+**How to resolve:**
+When using the ContextDecorator, a `validationTarget` must be specified and it must be a different object than the dataentry context: otherwise the decorator would override the original values with state information.
