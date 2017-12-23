@@ -194,3 +194,14 @@ Invalid `validationTarget` for ContextDecorator: the object is the same dataentr
 
 **How to resolve:**
 When using the ContextDecorator, a `validationTarget` must be specified and it must be a different object than the dataentry context: otherwise the decorator would override the original values with state information.
+
+## 22
+Invalid `localizer` for DataEntry: the object does not implement the required localizer interface.
+
+**How to resolve:**
+When using the `localizer` option, its value must be an object implementing these two methods:
+
+* `t` - function that, given a string key, returns a localized text
+* `lookup` - function that, given a string key, returns a value indicating whether a localized text is available for the key
+
+Ref. [https://github.com/RobertoPrevato/I.js](https://github.com/RobertoPrevato/I.js).
