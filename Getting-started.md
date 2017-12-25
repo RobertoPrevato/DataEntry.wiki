@@ -1,8 +1,8 @@
-One of the main objectives of the DataEntry widget is to allow the implementation of validation and formatting strategies that are consistent across whole applications.
+One of the main objectives of the DataEntry library is to allow the implementation of validation and formatting strategies that are consistent across whole applications.
 To achieve this objective, the DataEntry library is designed to:
 * separate the validation functions from the parts of code that are using them
 * allow the definition of validation and formatting schemas in a declarative way
-* unify the code that decorates the fields, marking them in "valid", or "invalid" state
+* unify the code that decorates the fields, marking them in valid, invalid or neutral state
 
 This is both to avoid code repetition and to avoid tedious operations like implementing the fields decoration in every single view, which doesn't scale well when many people work on different parts of an application.
 
