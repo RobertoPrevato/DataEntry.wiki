@@ -1,4 +1,5 @@
 # DataEntry wiki
+* [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design)
 * [Dependencies](https://github.com/RobertoPrevato/DataEntry/wiki/Dependencies).
 * [Getting started](https://github.com/RobertoPrevato/DataEntry/wiki/Getting-started).
 * [ES6 Promise based validation](https://github.com/RobertoPrevato/DataEntry/wiki/Promise-based-validation).
