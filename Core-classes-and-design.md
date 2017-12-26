@@ -1,4 +1,4 @@
-The library is designed to clearly separate functions that do business logic from classes that read / write values and mark fields as valid or invalid. See [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design) for more information. Programmers who prefer to let other frameworks handle DOM manipulation (such as Vue.js, React or Knockout) should either:
+The library is designed to clearly separate functions that do business logic from classes that read / write values and mark fields as valid or invalid. Programmers who prefer to let other frameworks handle DOM manipulation (such as Vue.js, React or Knockout) should either:
 * use core classes and implement their own classes for decorator and marker
 * or, evaluate and try to use the built-in `dataentry-context.js` file. 
 
