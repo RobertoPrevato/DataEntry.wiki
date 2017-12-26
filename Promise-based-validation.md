@@ -6,4 +6,8 @@ Therefore any rejection must be caused by an unhandled exception happened while 
 Furthermore, the native Promise doesn't feature `done` and `fail` functions: the success and failure callbacks are both passed to the `then` function instead.
 
 ## Validation schema
+When a DataEntry is created with a schema describing validation rules for fields, it can be used to validate all fields, using its `validate()` method. This method returns a promise that completes when all validation chains for each field completes. Every validation chain is a promise that completes when either the first validation rule fails (resolved with error result or rejected), or all validation rules succeed. This way, every field can have asynchronous methods as part of their validation and all errors are populated at once (the first error for each field). If AJAX requests are necessary to validate certain fields, they can and should be executed after synchronous validation that may happen on the client side, to avoid AJAX requests for a value that it's already known to be invalid.
+
+Validation rules can be defined with synchronous functions (like the built-in `required` validation rule), they are automatically wrapped inside a Promise. This is intentional, so programmers can write simple code for methods that can be resolved synchronously.
+
 ![Validation and chains](https://raw.githubusercontent.com/RobertoPrevato/DataEntry/master/docs/renders/validation-and-chains.svg?sanitize=true)
