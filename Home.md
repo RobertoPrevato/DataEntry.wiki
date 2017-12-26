@@ -1,12 +1,12 @@
 # New documentation
+* [Getting started](https://github.com/RobertoPrevato/DataEntry/wiki/Getting-started).
+* [Dependencies](https://github.com/RobertoPrevato/DataEntry/wiki/Dependencies).
 * [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design).
+* [ES6 Promise based validation](https://github.com/RobertoPrevato/DataEntry/wiki/Promise-based-validation).
 
 (the documentation is being updated... 2017/12/25)
 
 # DataEntry wiki
-* [Getting started](https://github.com/RobertoPrevato/DataEntry/wiki/Getting-started).
-* [ES6 Promise based validation](https://github.com/RobertoPrevato/DataEntry/wiki/Promise-based-validation).
-* [Dependencies](https://github.com/RobertoPrevato/DataEntry/wiki/Dependencies).
 * How to [implement localization of error messages](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-localization).
 * How to [implement validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules).
 * [Formatting](https://github.com/RobertoPrevato/DataEntry/wiki/Formatting).
