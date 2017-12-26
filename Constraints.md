@@ -77,10 +77,15 @@ var a = new DataEntry({
 ```
 
 ## ES6 class definition
-Constraint rules can also be defined using the ES6 class syntax, defining new types of DataEntry.
+Constraint rules can also be defined using the ES6 class syntax, defining new types of DataEntry. NB: the DataEntry class must be configured to use the built-in `DomBinder` class.
 
 ```js
 import DataEntry from "dataentry";
+import DataEntryDom from "dataentry/dom";
+
+DataEntry.configure({
+  binder: DataEntryDom.DomBinder
+})
 
 // example:
 class PaymentsAreaDataEntry extends DataEntry {
