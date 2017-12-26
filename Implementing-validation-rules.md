@@ -1,4 +1,7 @@
-In DataEntry, validation rules describe how a value must be validated. Validation rules can be defined globally:
+In DataEntry, validation rules describe how a value must be validated. Validation rules can be defined globally or in specific instances of DataEntry:
+
+## Global validation rules
+Rules defined in `Validator.Rules` are common across all instances of DataEntry. Below example demonstrates the definition of new global validation rules.
 
 ```js
 import DataEntry from "dataentry"
@@ -23,7 +26,7 @@ Instance specific validation rules can also be defined when creating the instanc
 import DataEntry from "dataentry"
 
 // get reference to Validator class and getError utility
-const Validator= DataEntry.Validator;
+const Validator = DataEntry.Validator;
 const getError = Validator.getError;
 
 var a = new DataEntry({
@@ -46,6 +49,21 @@ var a = new DataEntry({
   }
 })
 ```
+
+## ES6 class definition
+Validation rules can also be defined using the ES6 class syntax, defining new types of DataEntry.
+
+```js
+import DataEntry from "dataentry";
+
+// example:
+class PaymentsAreaDataEntry extends DataEntry {
+  // {...} implement here constructor to extend the rules for this kind of DataEntry
+  // alter `this.validator.rules` to add new rules for a class of DataEntry
+}
+```
+
+# Defining validation rules
 
 * [Dynamic validation](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
 * [Defining custom validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
