@@ -1,4 +1,3 @@
-# DataEntry wiki
 * [Getting started](https://github.com/RobertoPrevato/DataEntry/wiki/Getting-started).
 * [Dependencies](https://github.com/RobertoPrevato/DataEntry/wiki/Dependencies).
 * [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design).
