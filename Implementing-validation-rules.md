@@ -63,6 +63,31 @@ class PaymentsAreaDataEntry extends DataEntry {
 }
 ```
 
+## Using validation rules
+Validation rules are then _used_ in validation schemas (like in example above), to declare the rules for fields by name, or an object with name property:
+
+```js
+const dataentry = new DataEntry({
+  element: wrapper,
+  marker: DomDecorator,
+  harvester: DomHarvester,
+  schema: {
+    name: {
+      validation: ["required"],
+      format: ["cleanSpaces"]
+    },
+    year: {
+      // this example shows a validation rule used by name and one that requires parameters, used by name
+      validation: ["required", { name: "integer", params: [{ min: 1900, max: 2015 }] }]
+    },
+    "only-letters": ["letters"],
+    "policy-read": ["mustCheck"],
+    "favored-food": ["required"],
+    "force-side": ["required"]
+  }
+})
+```
+
 # Defining validation rules
 
 * [Dynamic validation](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
