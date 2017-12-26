@@ -88,23 +88,16 @@ const dataentry = new DataEntry({
 })
 ```
 
-# Defining validation rules
+## Dynamic validation schema
+DataEntry also support schemas with dynamic validation rules per field, implemented using functions:
 
-* [Dynamic validation](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
-* [Defining custom validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
-* [Defining AJAX validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
-* [Example: email validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-email-validation-rule)
-* [Example: phone validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-phone-validation-rule)
-
-### Dynamic validation
-To implement dynamic validation rules, define the validation as a function that returns validation rules.
 ```js
   /* dataentry schema */
   schema: {
     propertyOne: {
-      //This validation is dynamic
+      // This validation is dynamic
       validation: function () {
-        //the function is called in the context of the scope (Angular); or model (Knockout); or form element (basic plugin usage)
+        // the function is called in the context of the dataentry
         if (someCondition)
           return ["required"];
         //otherwise:
@@ -112,53 +105,51 @@ To implement dynamic validation rules, define the validation as a function that 
       }
     },
     propertyTwo: {
-      //This validation is static
+      // This validation is static
       validation: ["required"]
     }
   }
 ```
 
+# Examples of validation rules
+* [Defining custom validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
+* [Defining AJAX validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
+* [Example: email validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-email-validation-rule)
+* [Example: phone validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-phone-validation-rule)
+
 ### Defining a custom validation rule.
 To define a custom validation rule, the **Forms.Validation.Rules** object must be extended:
 ```js
-  //custom rule definition: add a property to the $.Forms.Validation.Rules object
-  Forms.Validation.Rules.myCustomRule = {
+  // custom rule definition: add a property to the $.Forms.Validation.Rules object
+  Validator.Rules.myCustomRule = {
 
     fn: function (field, value, forced) {
-      if (!value) return true;//return true if the value is empty, because this validation rule is not checking if a required field is filled.
+      // return true if the value is empty, because this validation rule is not checking if a required field is filled.
+      if (!value) return true; 
 
-      //return true if the value is composed by 3 digits, followed by an hyphen and then 2 letters
+      // return true if the value is composed by 3 digits, followed by an hyphen and then 2 letters
       if (/\d{3}-[a-zA-Z]{2}/.test(value))
-        //value is valid
+        // value is valid
         return true;
 
-      //value is not valid
-      return Forms.Validation.GetError(I.t("errors.invalidValue"), arguments);
+      // value is not valid
+      return Validator.GetError("invalidValue", arguments);
     }
-
   };
 ```
 
-The custom validation rule then can be used inside validation schemas:
+### Defining asynchronous validation rules
+Asynchronous validation rules can be defined using a flag `deferred: true`:
 ```js
-  schema: {
-    property: {
-      validation: ["myCustomRule"]
-    }
-  }
-```
-
-### Defining AJAX validation rules
-```js
-  //custom rule definition: add a property to the $.Forms.Validation.Rules object
-  Forms.Validation.Rules.myAjaxRule = {
+  // custom rule definition
+  Validator.Rules.myAjaxRule = {
 
     deferred: true, //validation rule is deferred
 
     fn: function (field, value, forced) {
       return new Promise(function (resolve, reject) {
-        
-        //for example, an ajax request created using jQuery:
+        var args = arguments;
+        // for example, an ajax request created using jQuery:
         //
         $.ajax({
           url: "Validation/MyValidationMethod",
@@ -166,32 +157,25 @@ The custom validation rule then can be used inside validation schemas:
           data: {
             value: value
           }
-        }).done(function (data) {
-          //support the response to be a boolean
-          if (data === true)
-            return resolve({ field: field });
-          if (data === false)
-            data = { error: true };
-          data.field = field;
-          if (data.error) {
-            //define here the error message that you want to use
-            data.message = data.message || I.t("errors.invalidValue");
-            reject(data);
-          } else {
-            resolve(data);
-          }
+        }).then(function (data) {
+          // in this example, the server returns JSON: { valid: true / false }
+          if (data.valid)
+            return resolve(true);
+          // else...
+          resolve({
+            error: true,
+            message: "yourErrorKey",
+            field: field,
+            value: value,
+            params: _.toArray(args).splice(2)
+          });
+        }, function () {
+          // ajax request rejection, reject the validation rule promise
+          // error message for this case is handled by the dataentry
+          reject();
         });
       });
     };
-  }
-```
-
-The custom validation rule can then be used inside validation schemas:
-```js
-  schema: {
-    property: {
-      validation: ["myAjaxRule"]
-    }
   }
 ```
 
@@ -199,8 +183,8 @@ The custom validation rule can then be used inside validation schemas:
 This example shows how to implement an email address validation rule:
 ```javascript
 
-    var getError = Forms.Validation.GetError, localizeError = Forms.Validation.LocalizeError;
-    var S = Forms.Utils.String;
+    var getError = Validator.getError;
+
     //add email validation rule:
     Forms.Validation.Rules.email = {
       fn: function (field, value, forced) {
