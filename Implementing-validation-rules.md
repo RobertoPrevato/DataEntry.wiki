@@ -1,3 +1,22 @@
+In DataEntry, validation rules describe how a value must be validated. Validation rules can be defined globally:
+
+```js
+import DataEntry from "dataentry"
+
+// get reference to Validator class and getError utility
+const Validator= DataEntry.Validator;
+const getError = Validator.getError;
+
+Validator.Rules.mustBeFoo = function (field, value) {
+  if (value !== "foo") {
+    // the value is invalid, return an error object using the getError function from Validator
+    return getError("mustBeFoo", arguments);
+  }
+  // the value is valid, return true
+  return true;
+}
+```
+
 * [Dynamic validation](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
 * [Defining custom validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
 * [Defining AJAX validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
