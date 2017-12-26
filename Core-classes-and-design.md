@@ -29,6 +29,8 @@ if these classes and can be coupled with implementations, to operate only on pla
 | DomDecorator | Decorator                                      |
 | DomBinder    | Built-in event handlers                        |
 
+![DOM classes](https://raw.githubusercontent.com/RobertoPrevato/DataEntry/master/docs/renders/dom-classes.svg?sanitize=true)
+
 ## Context classes
 Classes that provide built-in features to read and write values and store validation results inside objects, in-memory.
 
@@ -36,3 +38,5 @@ Classes that provide built-in features to read and write values and store valida
 | ---------------- | -------------------------------------- |
 | ContextHarvester | Gets and sets values inside objects    |
 | ContextDecorator | Sets validation results inside objects |
+
+![Context classes](https://raw.githubusercontent.com/RobertoPrevato/DataEntry/master/docs/renders/context-classes.svg?sanitize=true)
