@@ -17,6 +17,36 @@ Validator.Rules.mustBeFoo = function (field, value) {
 }
 ```
 
+## Instance specific validation rules
+Instance specific validation rules can also be defined when creating the instance of DataEntry:
+```js
+import DataEntry from "dataentry"
+
+// get reference to Validator class and getError utility
+const Validator= DataEntry.Validator;
+const getError = Validator.getError;
+
+var a = new DataEntry({
+  // specify one additional validation rule for the instance of dataentry:
+  rules: {
+    "mustBeFoo": function (field, value) {
+      if (value !== "foo") {
+        // the value is invalid, return an error object using the getError function from Validator
+        return getError("mustBeFoo", arguments);
+      }
+      // the value is valid, return true
+      return true;
+    }
+  },
+  schema: {
+    // the new rule can then be used with multiple fields defined in the dataentry schema:
+    "field_a": ["mustBeFoo"],
+    "field_b": { validation: ["mustBeFoo"], format: ["trim"] },
+    "field_c": ["mustBeFoo"],
+  }
+})
+```
+
 * [Dynamic validation](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
 * [Defining custom validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
 * [Defining AJAX validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
