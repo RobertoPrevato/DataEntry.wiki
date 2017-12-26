@@ -1,4 +1,4 @@
-# New documentation
+# DataEntry wiki
 * [Getting started](https://github.com/RobertoPrevato/DataEntry/wiki/Getting-started).
 * [Dependencies](https://github.com/RobertoPrevato/DataEntry/wiki/Dependencies).
 * [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design).
@@ -8,7 +8,7 @@
 
 (the documentation is being updated... 2017/12/25)
 
-# DataEntry wiki
+# Old documentation (update in progress)
 * [Formatting](https://github.com/RobertoPrevato/DataEntry/wiki/Formatting).
 * [Constraints](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints).
 * [Defining a custom constraint](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints#define-a-custom-constraint).
