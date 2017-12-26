@@ -6,6 +6,8 @@ To achieve this objective, the DataEntry library is designed to:
 
 This is both to avoid code repetition and to avoid tedious operations like implementing the validation code in every single view, which doesn't scale well when many people work on different parts of an application.
 
+The library is designed to clearly separate functions that do business logic from classes that read / write values and mark fields as valid or invalid. See [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design) for more information.
+
 DataEntry can be used installing npm package or downloading distribution files.
 
 ## Use with distribution files
@@ -14,7 +16,7 @@ DataEntry library can be used downloading and using distribution files, in `dist
 <script src="dataentry.js"></script>
 ```
 
-**Only import one of the JavaScript files**, as each of them includes the core classes and is designed to be used independently. Programmers who prefer to let other frameworks handle DOM manipulation (such as Vue.js, React or Knockout) should either use `dataentry.js` and implement their own classes for decorator and marker ([see classes documentation]()) or evaluate and try to use the built-in `dataentry-context.js` file. While programmers who don't mind having the library handling DOM manipulation and setting event handlers, can use `dataentry-dom.js` and `dataentry.css` files.
+**Only import one of the JavaScript files**, as each of them includes the core classes and is designed to be used independently. Programmers who prefer to let other frameworks handle DOM manipulation (such as Vue.js, React or Knockout) should either use `dataentry.js` and implement their own classes for decorator and marker ([see classes documentation](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design)) or evaluate and try to use the built-in `dataentry-context.js` file. While programmers who don't mind having the library handling DOM manipulation and setting event handlers, can use `dataentry-dom.js` and `dataentry.css` files.
 
 |         File         |                                                        Description                                                        |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
