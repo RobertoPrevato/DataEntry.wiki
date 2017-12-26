@@ -81,11 +81,6 @@ Constraint rules can also be defined using the ES6 class syntax, defining new ty
 
 ```js
 import DataEntry from "dataentry";
-import DataEntryDom from "dataentry/dom";
-
-DataEntry.configure({
-  binder: DataEntryDom.DomBinder
-})
 
 // example:
 class PaymentsAreaDataEntry extends DataEntry {
