@@ -5,7 +5,7 @@
 * How to [implement localization of error messages](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-localization).
 * How to [implement validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules).
 * How to [implement formatting rules](https://github.com/RobertoPrevato/DataEntry/wiki/Formatting).
-* [Constraints](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints).
+* [Constraints, and how to implement constraint rules](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints).
 * [Raised errors](https://github.com/RobertoPrevato/DataEntry/wiki/Errors).
 
 # Old documentation (update in progress)
