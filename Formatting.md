@@ -1,15 +1,81 @@
+In DataEntry, format rules describe how a value must be formatted. Formatted rules can be defined globally or in specific instances of DataEntry.
+
+## TODO: complete this page
+
 The DataEntry library offers a strategy to implement:
-* formatting rules to be applied on values after successful validation
-* pre-formatting rules to be applied upon field focus (i.e. when the user starts to edit a field).
+* formatting rules to be applied on values, after successful validation
+* pre-formatting rules to be applied upon field focus (i.e. when the user starts to edit a field - this is only available only when using built-in classes handling DOM manipulation).
 
 [Demo: example of zero-fill formatting rules.](http://ugrose.com/content/demos/dataentry/formatting-rules.html).
 
-## Formatting rules
-Formatting rules in the DataEntry library are functions that are called after successful validation of a field (upon `blur`), to format a valid value inputted by the user.
+## Global formatting rules
+Rules defined in `Formatter.Rules` are common across all instances of DataEntry. Below example demonstrates the definition of new global validation rules.
 
-A simple example, is a required field, that is automatically formatted to be trimmed, and to replace multiple spaces "   " into single spaces " ".
+```js
+import DataEntry from "dataentry"
+
+// get reference to Formatter class
+const Formatter = DataEntry.Formatter;
+
+Validator.Rules.mustBeFoo = function (field, value) {
+  if (value !== "foo") {
+    // the value is invalid, return an error object using the getError function from Validator
+    return getError("mustBeFoo", arguments);
+  }
+  // the value is valid, return true
+  return true;
+}
+```
+
+## Instance specific validation rules
+Instance specific validation rules can also be defined when creating the instance of DataEntry:
+```js
+import DataEntry from "dataentry"
+
+// get reference to Validator class and getError utility
+const Validator = DataEntry.Validator;
+const getError = Validator.getError;
+
+var a = new DataEntry({
+  // specify one additional validation rule for the instance of dataentry:
+  rules: {
+    "mustBeFoo": function (field, value) {
+      if (value !== "foo") {
+        // the value is invalid, return an error object using the getError function from Validator
+        return getError("mustBeFoo", arguments);
+      }
+      // the value is valid, return true
+      return true;
+    }
+  },
+  schema: {
+    // the new rule can then be used with multiple fields defined in the dataentry schema:
+    "field_a": ["mustBeFoo"],
+    "field_b": { validation: ["mustBeFoo"], format: ["trim"] },
+    "field_c": ["mustBeFoo"],
+  }
+})
+```
+
+## ES6 class definition
+Validation rules can also be defined using the ES6 class syntax, defining new types of DataEntry.
+
+```js
+import DataEntry from "dataentry";
+
+// example:
+class PaymentsAreaDataEntry extends DataEntry {
+  // {...} implement here constructor to extend the rules for this kind of DataEntry
+  // alter `this.validator.rules` to add new rules for a class of DataEntry
+}
+```
+
+## Formatting rules
+Formatting rules in the DataEntry library are functions that are called after successful validation of a field (upon `blur`), to format a valid value inserted by the user. The formatted value is written using the implementation of _harvester_ and its method `setValue` (see [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design)).
+
+A simple example is a required field, that is automatically formatted to be trimmed, and to replace multiple spaces "   " into single spaces " ".
 ```javascript
-    var dataentry = new Forms.DataEntry({
+    var dataentry = new DataEntry({
       element: document.getElementById("test-form"),
       schema: {
         name: {
