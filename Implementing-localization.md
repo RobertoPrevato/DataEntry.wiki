@@ -137,3 +137,48 @@ DataEntry.configure({
   }
 })
 ```
+
+### Fields specific error messages
+Error messages can also be specified when defining DataEntry schema. In the following example, taken from the unit tests of the library, when a value for `foo` is missing, the error message: "A foo is required" is used; while for `key` field the error message: "A key is required" is used.
+
+```js
+var data = {
+  foo: null,
+  key: ""
+};
+
+var a = new DataEntry({
+  schema: {
+    foo: [{ name: "required", message: "A foo is required" }],
+    key: [{ name: "required", message: "A key is required" }]
+  },
+  marker: new TestMarker(data),
+  harvester: new TestHarvester(data)
+})
+```
+
+Message can also be a function returning a message:
+```js
+var a = new DataEntry({
+  schema: {
+    foo: [{ 
+      name: "required", 
+      message: function () {
+        return "A foo is required";
+      }
+    }],
+    key: [{ 
+      name: "required", 
+      message: () => {
+        return "A key is required"
+      }
+    }]
+  },
+  marker: new TestMarker(data),
+  harvester: new TestHarvester(data)
+})
+```
+
+In such case, the message function is called with _field_ and _value_ parameters.
+
+**Note:** error messages defined this way bypass the `localizer` object.
