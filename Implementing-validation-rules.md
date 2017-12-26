@@ -112,31 +112,9 @@ DataEntry also support schemas with dynamic validation rules per field, implemen
 ```
 
 # Examples of validation rules
-* [Defining custom validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
-* [Defining AJAX validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
+* [Defining asynchronous validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
 * [Example: email validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-email-validation-rule)
 * [Example: phone validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-phone-validation-rule)
-
-### Defining a custom validation rule.
-To define a custom validation rule, the **Forms.Validation.Rules** object must be extended:
-```js
-  // custom rule definition: add a property to the $.Forms.Validation.Rules object
-  Validator.Rules.myCustomRule = {
-
-    fn: function (field, value, forced) {
-      // return true if the value is empty, because this validation rule is not checking if a required field is filled.
-      if (!value) return true; 
-
-      // return true if the value is composed by 3 digits, followed by an hyphen and then 2 letters
-      if (/\d{3}-[a-zA-Z]{2}/.test(value))
-        // value is valid
-        return true;
-
-      // value is not valid
-      return Validator.GetError("invalidValue", arguments);
-    }
-  };
-```
 
 ### Defining asynchronous validation rules
 Asynchronous validation rules can be defined using a flag `deferred: true`:
@@ -169,7 +147,7 @@ Asynchronous validation rules can be defined using a flag `deferred: true`:
             value: value,
             params: _.toArray(args).splice(2)
           });
-        }, function () {
+        }).catch(function () {
           // ajax request rejection, reject the validation rule promise
           // error message for this case is handled by the dataentry
           reject();
@@ -185,16 +163,14 @@ This example shows how to implement an email address validation rule:
 
     var getError = Validator.getError;
 
-    //add email validation rule:
-    Forms.Validation.Rules.email = {
+    // add email validation rule:
+    Validator.Rules.email = {
       fn: function (field, value, forced) {
         if (!value) return true;
-        //validate trimmed value
-        value = S.trim(value);
         var limit = 40;
         var rx = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
         if (!value.match(rx) || value.length > limit) {
-          return getError(localizeError("invalidEmail"), arguments);
+          return getError("invalidEmail", arguments);
         }
         return true;
       }
@@ -205,14 +181,13 @@ This example shows how to implement an email address validation rule:
 ## Example: phone validation rule
 This example shows how to implement a phone number validation rule:
 ```javascript
-    var getError = Forms.Validation.GetError, localizeError = Forms.Validation.LocalizeError;
-    var S = Forms.Utils.String;
+    var getError = Validator.getError;
 
-    Forms.Validation.Rules.phone = {
+    Validator.Rules.phone = {
       fn: function (field, value) {
         if (!value) return true;
         if (!/^\s*\+?[0-9\s]+$/.test(value))
-          return getError(localizeError("invalidPhone"), arguments);
+          return getError("invalidPhone", arguments);
         return true;
       }
     };
