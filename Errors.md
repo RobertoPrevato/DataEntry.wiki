@@ -1,4 +1,4 @@
-This page describes all exception raised by DataEntry library. Exceptions thrown by DataEntry library contain a link to this page. This approach allows to provide a better description and detailed instructions written comfortably in the GitHub wiki.
+This page describes all exception raised by DataEntry library. Exceptions thrown by DataEntry library contain a link to this page. This approach is useful to provide a better description and detailed instructions written comfortably in the GitHub wiki.
 
 ## 1
 Missing implementation of Promise. The DataEntry library requires either the ES6 Promise objects to be implemented by the browser, or a polyfill to be loaded.
