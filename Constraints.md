@@ -29,6 +29,15 @@ Constraints.Rules.noZero = function (e, c) {
   if (!permittedCharacters(e, c) && key === "0") return false;
   return true;
 }
+
+// then, somewhere else in code:
+var a = new DataEntry({
+  schema: {
+    // the constraint rule can then be used with multiple fields defined in the dataentry schema:
+    "field_a": { validation: ["none"], constraint: "noZero" },
+    "field_b": { validation: ["required"], constraint: "noZero" }
+  }
+})
 ```
 
 ## Instance specific constraint rules
