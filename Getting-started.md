@@ -62,3 +62,6 @@ DataEntry.configure({
   harvester: DataEntryContext.ContextHarvester
 })
 ```
+
+### Promise based validation
+See the dedicated wiki page, about [validation schema and use of promises](https://github.com/RobertoPrevato/DataEntry/wiki/Promise-based-validation)
