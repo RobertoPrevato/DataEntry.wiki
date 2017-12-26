@@ -15,6 +15,9 @@ DataEntry, Validator and Formatter are core classes, providing Promise based val
 | Validator | Provides methods to validate fields using validation chains and sets of rules |
 | Formatter | Provides methods to format values using sets of rules                         |
 
+## Localizer interface
+The Localizer interface is used to implement localization of error messages. Refer to the dedicated [wiki page](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-localization) for more information.
+
 ## DOM classes
 Classes that provide built-in features that involve DOM manipulation, such as:
 * automatic decoration of valid and invalid fields with CSS classes and information displayed using HTML elements
