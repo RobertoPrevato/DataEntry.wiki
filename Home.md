@@ -10,7 +10,6 @@
 
 # Old documentation (update in progress)
 
-* [Defining a custom constraint](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints#define-a-custom-constraint).
 * [How to pass parameters to validation and formatting functions](https://github.com/RobertoPrevato/DataEntry/wiki/Passing-parameters).
 * [Demos](https://github.com/RobertoPrevato/DataEntry/wiki/Demos).
 * [Reading values from a context](https://github.com/RobertoPrevato/DataEntry/wiki/Reading-values-from-context).
