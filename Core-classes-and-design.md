@@ -1,5 +1,5 @@
 The library is designed to clearly separate functions that do business logic from classes that read / write values and mark fields as valid or invalid. Programmers who prefer to let other frameworks handle DOM manipulation (such as Vue.js, React or Knockout) should either:
-* use core classes and implement their own classes for decorator and marker
+* use only core classes and implement their own classes for decorator and marker
 * or, evaluate and try to use the built-in `dataentry-context.js` file. 
 
 While programmers who don't mind having the library handling DOM manipulation and setting event handlers, can use built-in classes involving DOM manipulation. These built-in methods take care of many chores, such as automatic formatting before editing (on focus), and automatic field validation (on blur, after change) and formatting after successful validation.
