@@ -26,7 +26,7 @@ DataEntry library can be used downloading and using distribution files, in `dist
 | dataentry.css        | Css rules for built-in DOM classes                                                                                        |
 
 ## Install using npm
-DataEntry library can be installed using npm.
+DataEntry library can be installed using npm ([npm page](https://www.npmjs.com/package/dataentry)).
 ```bash
 npm install dataentry
 ```
