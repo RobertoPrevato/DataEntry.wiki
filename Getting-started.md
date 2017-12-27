@@ -63,5 +63,28 @@ DataEntry.configure({
 })
 ```
 
+## Objectives
+The objectives of the DataEntry library are:
+* to enable the implementation of application-wide validation strategy: centralizing the logic that displays error messages, marks fields in valid or invalid state, and applies validation and formatting rules
+* to simplify the definition of asynchronous validation rules (for example, rules involving AJAX requests)
+* to provide a simple way to define new validation and formatting rules
+* to support definition of validation and formatting criteria in a declarative way
+* to also be suitable for Node.js servers and desktop applications implemented with Electron (not only web applications)
+
+## Features
+* ES6 source code
+* Unit tested source code
+* Promise based validation of fields and forms
+* automatic decoration of fields (valid state, invalid state, neutral)
+* logic to define validation rules
+* logic to define formatting rules
+* logic to apply pre-formatting rules (formatting to be applied upon field focus)
+* logic to define constraints (disallow certain inputs, e.g. only positive integer values, only letters, .etc)
+* good documentation, in [GitHub wiki](https://github.com/RobertoPrevato/DataEntry/wiki)
+* raised exceptions include a link to [GitHub wiki](https://github.com/RobertoPrevato/DataEntry/wiki/Errors), with instructions on how they can be resolved
+
+## Pluggable design
+The library is designed to clearly separate functions that do business logic from classes that read / write values and mark fields as valid or invalid. See [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design) for more information.
+
 ### Promise based validation
 See the dedicated wiki page, about [validation schema and use of promises](https://github.com/RobertoPrevato/DataEntry/wiki/Promise-based-validation).
