@@ -89,18 +89,34 @@ class PaymentsAreaDataEntry extends DataEntry {
 }
 ```
 
-Constraint rules can only be defined explicitly.
+Constraint rules can be defined:
+* explicitly
+* implicitly
 
-### Using constraints
+### Explicit constraints
 Constraints can be declared explicitly inside each dataentry schema, for example:
 ```javascript
+      constraintRules: {
+        noZero: function (e, c) {
+          // {...} see source code in example above
+        }
+      },
       schema: {
-        name: {
+        foo: {
           validation: ["required"],
-          format: ["cleanSpaces"],
-          constraint: ["letters"] // allow to input only letters
+          constraint: "noZero"     // explicit constratint for `foo` field
+        }
+```
+
+### Implicit constraints
+If the DataEntry option `useImplicitConstraint` is different than `false`, then constraints rules can be implicitly set when a validation rule has a name that matches the name of a formatting rule. For example:
+```javascript
+      schema: {
+        foo: {
+          validation: ["integer"]
         },
 ```
+If a `integer` constraint rule is defined inside the `Constraints` object, it will be automatically used to limit the kind of input the field can receive.
 
 ## Useful functions
 The DataEntry library offers some useful functions that can be reused when implementing custom constraint rules:
