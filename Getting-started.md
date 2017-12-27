@@ -1,7 +1,7 @@
-One of the main objectives of the DataEntry library is to enable the implementation of validation and formatting strategies that are consistent across whole applications.
-To achieve this objective, the DataEntry library is designed to:
+DataEntry is a forms validation library implementing Promise based validation of fields.
+One of its main objectives is to enable the implementation of validation and formatting strategies that are consistent across whole applications. To achieve this objective, DataEntry is designed to:
 * support both global validation rules and rules defined when instantiating a DataEntry
-* enable the definition of validation and formatting schemas in a declarative way
+* enable the definition of validation and formatting schema in a declarative way
 * unify the code that decorates the fields, marking them in valid, invalid or neutral state
 
 This is both to avoid code repetition and to avoid tedious operations like implementing the validation code in every single view, which doesn't scale well when many people work on different parts of an application.
