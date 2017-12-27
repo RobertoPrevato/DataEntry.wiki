@@ -162,6 +162,9 @@ Please read the note below about why, by design, validation rules using promise 
 Since the [official WC3 specification of the ES6 Promise](https://www.w3.org/2001/tag/doc/promises-guide) specifies that the rejection should be used only for exceptional situations (_ref. [Rejections should be exceptional](https://www.w3.org/2001/tag/doc/promises-guide#rejections-should-be-exceptional)_), the DataEntry library always resolve the promises utilized during the validation of fields and forms: returning a value indicating whether a form is valid or not. Rejection should only happen due to bugs in source code or rejection of a validation rule promise (for example, in case a validation rule requires an AJAX request and a web request completes with status 500).
 Therefore any rejection must be caused by an unhandled exception happened while applying validation logic, and is ultimately related to a bug in the code. In such situations the DataEntry library is designed to decorate the field for which the validation caused exception and consider the whole form invalid.
 
+### Defining synchronous validation rules
+Validation rules can also be defined using synchronous functions (like the built-in `required` validation rule), they are automatically wrapped inside a Promise. This is intentional, so programmers can write simpler code for methods that can be resolved synchronously.
+
 ## Example: email validation rule
 This example shows how to implement an email address validation rule:
 ```javascript
