@@ -1,4 +1,4 @@
-The DataEntry library is designed to clearly separate functions that do business logic from classes that read / write values and mark fields as valid or invalid. Below schema shows the relation between classes defined in the library.
+The DataEntry library is designed to clearly separate functions that do business logic from classes that read / write values and mark fields as valid or invalid. Below schema shows the relation between classes defined in the library. The word `field` here is used as a synonym of "property" and is conceptually abstracted from HTML elements.
 
 ![Core classes and interfaces](https://raw.githubusercontent.com/RobertoPrevato/DataEntry/master/docs/renders/classes-and-interfaces.svg?sanitize=true)
 
