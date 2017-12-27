@@ -139,7 +139,7 @@ Asynchronous validation rules can be defined using a flag `deferred: true`, and 
           // in this example, the server returns JSON: { valid: true / false }
           if (data.valid)
             return resolve(true);
-          // else... (read note below in wiki!)
+          // else... (read note below in wiki, to know why here we are resolving with error: true!)
           resolve({
             error: true,
             message: "yourErrorKey",
@@ -156,7 +156,7 @@ Asynchronous validation rules can be defined using a flag `deferred: true`, and 
     };
   }
 ```
-Please read the note below about why, by design, validation rules using promise explicitly should be resolved also with negative (validation error) responses.
+Please read the note below about why, by design, validation rules using promise should be resolved also with negative results (validation errors).
 
 ### Note about resolution and rejection of promises
 Since the [official WC3 specification of the ES6 Promise](https://www.w3.org/2001/tag/doc/promises-guide) specifies that the rejection should be used only for exceptional situations (_ref. [Rejections should be exceptional](https://www.w3.org/2001/tag/doc/promises-guide#rejections-should-be-exceptional)_), the DataEntry library always resolve the promises utilized during the validation of fields and forms: returning a value indicating whether a form is valid or not. Rejection should only happen due to bugs in source code or rejection of a validation rule promise (for example, in case a validation rule requires an AJAX request and a web request completes with status 500).
