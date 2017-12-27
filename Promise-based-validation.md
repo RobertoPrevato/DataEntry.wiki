@@ -1,4 +1,4 @@
-The DataEntry library implements ES6 Promise based validation, therefore supporting validation rules resolved asynchronously (e.g. rules involving AJAX requests) as part of validation process.
+The DataEntry library implements Promise based validation, therefore supporting validation rules resolved asynchronously (e.g. rules involving AJAX requests) as part of validation process.
 The validation of a whole form corresponds to a Promise, and each field validation is also a Promise that completes when its validation chain completes.
 
 ## Validation schema
