@@ -117,12 +117,12 @@ DataEntry also support schemas with dynamic validation rules per field, implemen
 * [Example: phone validation rule](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules#example-phone-validation-rule)
 
 ### Defining asynchronous validation rules
-Asynchronous validation rules can be defined using a flag `deferred: true`:
+Asynchronous validation rules can be defined using a flag `deferred: true`, and handling a Promise explicitly:
 ```js
   // custom rule definition
   Validator.Rules.myAjaxRule = {
 
-    deferred: true, //validation rule is deferred
+    deferred: true, // validation rule is deferred: it returns a Promise explicitly
 
     fn: function (field, value, forced) {
       return new Promise(function (resolve, reject) {
@@ -139,7 +139,7 @@ Asynchronous validation rules can be defined using a flag `deferred: true`:
           // in this example, the server returns JSON: { valid: true / false }
           if (data.valid)
             return resolve(true);
-          // else...
+          // else... (read note below in wiki!)
           resolve({
             error: true,
             message: "yourErrorKey",
@@ -156,6 +156,11 @@ Asynchronous validation rules can be defined using a flag `deferred: true`:
     };
   }
 ```
+Please read the note below about why, by design, validation rules using promise explicitly should be resolved also with negative (validation error) responses.
+
+### Note about resolution and rejection of promises
+Since the [official WC3 specification of the ES6 Promise](https://www.w3.org/2001/tag/doc/promises-guide) specifies that the rejection should be used only for exceptional situations (_ref. [Rejections should be exceptional](https://www.w3.org/2001/tag/doc/promises-guide#rejections-should-be-exceptional)_), the DataEntry library always resolve the promises utilized during the validation of fields and forms: returning a value indicating whether a form is valid or not. Rejection should only happen due to bugs in source code or rejection of a validation rule promise (for example, in case a validation rule requires an AJAX request and a web request completes with status 500).
+Therefore any rejection must be caused by an unhandled exception happened while applying validation logic, and is ultimately related to a bug in the code. In such situations the DataEntry library is designed to decorate the field for which the validation caused exception and consider the whole form invalid.
 
 ## Example: email validation rule
 This example shows how to implement an email address validation rule:
@@ -192,7 +197,3 @@ This example shows how to implement a phone number validation rule:
       }
     };
 ```
-
-## Note about resolution and rejection of promises
-Since the [official WC3 specification of the ES6 Promise](https://www.w3.org/2001/tag/doc/promises-guide) specifies that the rejection should be used only for exceptional situations (_ref. [Rejections should be exceptional](https://www.w3.org/2001/tag/doc/promises-guide#rejections-should-be-exceptional)_), the DataEntry library always resolve the promises utilized during the validation of fields and forms: returning a value indicating whether a form is valid or not. Rejection should only happen due to bugs in source code or rejection of a validation rule promise (for example, in case a validation rule requires an AJAX request and a web request completes with status 500).
-Therefore any rejection must be caused by an unhandled exception happened while applying validation logic, and is ultimately related to a bug in the code. In such situations the DataEntry library is designed to decorate the field for which the validation caused exception and consider the whole form invalid.
