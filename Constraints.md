@@ -3,6 +3,7 @@ Constraints are used by built-in DomBinder class and should be ignored by progra
 
 They are well supported on desktop browsers, but likely to require special attention for mobile devices.
 An example of constraint, is one that doesn't allow to input letters in a field that is supposed to accept only digits.
+Constraints are **not** a replacement for validation rules, since users can still insert values using copy paste, and this should not be prevented, but make sense in many real life situations.
 
 If built-in DOM classes are used, constraints can be used to limit input on keypress.
 
