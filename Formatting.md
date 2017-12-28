@@ -58,13 +58,15 @@ class PaymentsAreaDataEntry extends DataEntry {
 }
 ```
 
-## Formatting rules
-Formatting rules in the DataEntry library are functions that are called after successful validation of a field (upon `blur`), to format a valid value inserted by the user. The formatted value is written using the implementation of _harvester_ and its method `setValue` (see [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design)), and is logically abstracted from DOM manipulatio, as values can also be written to objects in memory, not necessarily editing the value of HTML elements.
+## Using format rules
+Formatting rules can be defined:
+* explicitly
+* implicitly
 
-A simple example is a required field, that is automatically formatted to be trimmed, and to replace multiple spaces "   " into single spaces " ".
+### Explicit formatting
+Formatting can be declared explicitly inside each dataentry schema, a simple example is a required field, that is automatically formatted to be trimmed, and to replace multiple spaces "   " into single spaces " ".
 ```js
 var dataentry = new DataEntry({
-  element: document.getElementById("test-form"),
   schema: {
     name: {
       validation: ["required"],
@@ -72,20 +74,6 @@ var dataentry = new DataEntry({
     }
   }
 });
-```
-
-Formatting rules can be defined:
-* explicitly
-* implicitly
-
-### Explicit formatting
-Formatting can be declared explicitly inside each dataentry schema, for example:
-```javascript
-      schema: {
-        name: {
-          validation: ["required"],
-          format: ["cleanSpaces"] // trims and removes multiple spaces after successful validation
-        }
 ```
 
 ### Implicit formatting
