@@ -38,7 +38,7 @@ The values of these properties can be:
     }
 ```
 
-* a function returning any of the above
+* a function returning an array of values
 ```js
     "foo": function () {
        // function called in the context of the dataentry, or instance of dataentry
