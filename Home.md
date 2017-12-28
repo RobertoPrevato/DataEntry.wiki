@@ -7,6 +7,7 @@
 * How to [implement formatting rules](https://github.com/RobertoPrevato/DataEntry/wiki/Formatting).
 * [Constraints, and how to implement constraint rules](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints).
 * [Raised errors](https://github.com/RobertoPrevato/DataEntry/wiki/Errors).
+* [List of options for built-in classes](https://github.com/RobertoPrevato/DataEntry/wiki/List-of-options-for-built-in-classes).
 
 # Old documentation (update in progress)
 
