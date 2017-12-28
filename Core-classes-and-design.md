@@ -20,7 +20,6 @@ Classes that provide built-in features that involve DOM manipulation, such as:
 * automatic event handlers for validation of fields, on blur event
 * formatting of values on focus (before the user starts editing, such as removing leading zeroes from zero-filled values during editing)
 * constraints on keypress, to disallow certain kinds of input
-if these classes and can be coupled with implementations, to operate only on plain objects in-memory.
 * validation criteria described in schema objects are applied to HTML elements by matching `name` attribute.
 
 |    Class     |                  Description                   |
