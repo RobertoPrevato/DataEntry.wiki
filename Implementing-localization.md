@@ -110,7 +110,7 @@ _.extend(I18n.translations, {
   
   "en": {
     "errors": {
-      "emptyValue": "The field cannot be empty",
+      "required": "The field cannot be empty",
       "selectValue": "Please select a value",
       "notInteger": "The value is not a valid integer",
       "minValue": "The minimum value is {{min}}",
@@ -132,7 +132,7 @@ DataEntry.configure({
       return I18n.t("errors." + key, options);
     },
     lookup: function (key) {
-      return I18n.lookup(key);
+      return I18n.lookup("errors." + key);
     }
   }
 })
