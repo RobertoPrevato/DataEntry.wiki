@@ -1,6 +1,6 @@
 # Core classes
 ## DataEntry
-### schema
+### schema _object_
 Object describing the schema of the fields validated by the dataentry. Each key of this object (property) must match the name of a field. In the example below, for example, three fields are defined: `name`, `year`, `policy-read`.
 
 ```js
@@ -49,8 +49,11 @@ The values of these properties can be:
     } 
 ```
 
-### context
+### context _object_
 If specified, it is used to read and write values by built-in `DomHarvester` and `ContextHarvester`.
+
+### element _HTMLElement_
+An `element` for the dataentry is required only by built-in DOM classes: `DomDecorator`, `DomHarvester`, `DomBinder`.
 
 ## Validator
 TODO
@@ -61,7 +64,8 @@ TODO
 ---
 # DOM classes
 ## DomHarvester
-TODO
+### sourceObject _object_
+Object used to read and write values of fields, by names specified in dataentry schema. If a `context` is specified for the dataentry, and `sourceObject` is not specified, the context is used instead to read and write values.
 
 ## DomDecorator
 TODO
@@ -72,9 +76,9 @@ TODO
 ---
 # Context classes
 ## ContextHarvester
-### sourceObject
+### sourceObject _object_
 Object used to read and write values of fields, by names specified in dataentry schema. If a `context` is specified for the dataentry, and `sourceObject` is not specified, the context is used instead to read and write values.
 
 ## ContextDecorator
-### validationTarget
+### validationTarget _object_
 Object populated with information about the state of fields, by their name. If not specified, a plain object is instantiated automatically.
