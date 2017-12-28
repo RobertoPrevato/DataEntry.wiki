@@ -2,7 +2,7 @@ Constraints in the DataEntry library are functions that are called on `keypress`
 Constraints are used by built-in DomBinder class and should be ignored by programmers who want to let other libraries/frameworks handle DOM manipulation.
 
 They are well supported on desktop browsers, but likely to require special attention for mobile devices.
-An example of constraint, is one that doesn't allow to input letters (/[a-zA-Z]/) in a field that is supposed to accept only digits.
+An example of constraint, is one that doesn't allow to input letters in a field that is supposed to accept only digits.
 
 If built-in DOM classes are used, constraints can be used to limit input on keypress.
 
