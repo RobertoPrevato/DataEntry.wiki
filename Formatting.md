@@ -59,7 +59,7 @@ class PaymentsAreaDataEntry extends DataEntry {
 ```
 
 ## Using format rules
-Formatting rules can be defined:
+Formatting rules can be used:
 * explicitly
 * implicitly
 
@@ -77,7 +77,7 @@ var dataentry = new DataEntry({
 ```
 
 ### Implicit formatting
-If the DataEntry `allowImplicitFormat` option is true, then formatting rules are implicitly set when a validation rule has a name that matches the name of a formatting rule. For example:
+If the DataEntry `useImplicitFormat` option is different than false, then formatting rules are implicitly set when a validation rule has a name that matches the name of a formatting rule. For example:
 ```javascript
       schema: {
         phoneNumber: {
