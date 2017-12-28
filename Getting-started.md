@@ -66,6 +66,7 @@ DataEntry.configure({
 ## Objectives
 The objectives of the DataEntry library are:
 * to enable the implementation of application-wide validation strategy: centralizing the logic that displays error messages, marks fields in valid or invalid state, and applies validation and formatting rules
+* to simplify the implementation of fields validation in new applications
 * to simplify the definition of asynchronous validation rules (for example, rules involving AJAX requests)
 * to provide a simple way to define new validation and formatting rules
 
