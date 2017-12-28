@@ -1,6 +1,56 @@
 # Core classes
 ## DataEntry
-TODO
+### schema
+Object describing the schema of the fields validated by the dataentry. Each key of this object (property) must match the name of a field. In the example below, for example, three fields are defined: `name`, `year`, `policy-read`.
+
+```js
+const dataentry = new DataEntry({
+  schema: {
+    name: {
+      validation: ["required"],
+      format: ["cleanSpaces"]
+    },
+    year: {
+      validation: ["required", { name: "integer", params: [{ min: 1900, max: 2015 }] }]
+    },
+    "policy-read": {
+      validation: ["mustCheck"]
+    }
+  }
+```
+
+The values of these properties can be:
+* an array of validation rules:
+```js
+    "foo": ["required"]
+```
+* an object, to have more control
+```js
+    "foo": {
+      validation: ["required"],
+      format: ["trim"]
+    },
+    "ufo": {
+      validation: ["required"],
+      format: ["zero-fill"],
+      preformat: ["zero-unfill"], // NB: preformat is only used by DomBinder class
+      constraint: "digits"  // NB: constraint is only used by DomBinder class
+    }
+```
+
+* a function returning any of the above
+```js
+    "foo": function () {
+       // function called in the context of the dataentry, or instance of dataentry
+       if (someCondition) 
+          return ["required"];
+       // otherwise...
+       return ["none"];
+    } 
+```
+
+### context
+If specified, it is used to read and write values by built-in `DomHarvester` and `ContextHarvester`.
 
 ## Validator
 TODO
@@ -22,7 +72,9 @@ TODO
 ---
 # Context classes
 ## ContextHarvester
-TODO
+### sourceObject
+Object used to read and write values of fields, by names specified in dataentry schema. If a `context` is specified for the dataentry, and `sourceObject` is not specified, the context is used instead to read and write values.
 
 ## ContextDecorator
-TODO
+### validationTarget
+Object populated with information about the state of fields, by their name. If not specified, a plain object is instantiated automatically.
