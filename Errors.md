@@ -22,10 +22,10 @@ Example of fallback:
 ```
 
 ## 2
-Missing implementation of i18n. The DataEntry library requires a library to implement client side localization of error messages.
+Missing required parameter. This error is raised inside constructors or other functions that didn't receive expected parameters.
 
 **How to resolve:**
-Load one of the supported libraries for client side localization, before to load the dataentry library. Refer to the dedicated wiki page for further information: [Implementing localization](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-localization).
+Pass required parameters to the function that is raising the exception.
 
 ## 3
 Missing validation rule definition. A dataentry schema has been configured to use a validation rule, which is not defined inside the Forms.Validation.Rules object.
