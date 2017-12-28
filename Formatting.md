@@ -2,7 +2,7 @@ In DataEntry, format rules describe how a value must be formatted. Formatted rul
 
 It offers a strategy to implement:
 * formatting rules to be applied on values, after successful validation
-* pre-formatting rules to be applied upon field focus (i.e. when the user starts to edit a field - this is only available only when using built-in classes handling DOM manipulation).
+* pre-formatting rules to be applied upon field focus (i.e. when the user starts editing a field - this is only available when using built-in classes handling DOM manipulation).
 
 [Demo: example of zero-fill formatting rules.](https://robertoprevato.github.io/demos/dataentry/formatting-rules.html).
 
