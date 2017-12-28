@@ -25,7 +25,7 @@ DataEntry.configure({
 ```
 
 ## Using libraries for localization
-Following examples shows how to integrate a library like one of:
+Following examples show how to integrate a library like one of:
 * [I.js](https://github.com/RobertoPrevato/I.js)
 * [i18n-js](https://github.com/fnando/i18n-js)
 
@@ -47,7 +47,7 @@ _.extend(I.regional, {
   
   "en": {
     "errors": {
-      "emptyValue": "The field cannot be empty",
+      "required": "The field cannot be empty",
       "selectValue": "Please select a value",
       "notInteger": "The value is not a valid integer",
       "minValue": "The minimum value is {{min}}",
@@ -74,7 +74,7 @@ DataEntry.configure({
       return I.t("errors." + key, options);
     },
     lookup: function (key) {
-      return I.lookup(key);
+      return I.lookup("errors." + key);
     }
   }
 })
