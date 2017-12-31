@@ -61,6 +61,11 @@ An `element` for the dataentry is required only by built-in DOM classes: `DomDec
 * type: HTMLElement
 * default: undefined
 
+### triggersDelay
+If specified as a number, it is used to set a timeout with `setTimeout`, when triggering validation between fields.
+* type: number
+* default: undefined
+
 ## Validator
 TODO
 
@@ -76,6 +81,9 @@ Object used to read and write values of fields, by names specified in dataentry 
 * default: undefined
 
 ## DomDecorator
+
+
+## DomBinder
 ### useImplicitConstraints
 Whether to enable implicit constraints (application of constraints rules by matching name of validation rule).
 * type: bool
@@ -85,9 +93,6 @@ Whether to enable implicit constraints (application of constraints rules by matc
 Whether to enable implicit formatting (application of formatting rules by matching name of validation rule).
 * type: bool
 * default: true
-
-## DomBinder
-TODO
 
 ---
 # Context classes
