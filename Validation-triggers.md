@@ -45,21 +45,18 @@ In the example below, field `a` triggers the validation of field `b`, after its 
       schema: {
         a: {
           validation: function () {
-            aCall++;
             return ["none"];
           },
           trigger: ["b"]
         },
         b: {
           validation: function () {
-            bCall++;
             return ["none"];
           },
           trigger: ["a"]
         },
         c: {
           validation: function () {
-            cCall++;
             return ["none"];
           },
           trigger: ["a"]
