@@ -9,8 +9,3 @@
 * [Constraints, and how to implement constraint rules](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints).
 * [Raised errors](https://github.com/RobertoPrevato/DataEntry/wiki/Errors).
 * [List of options for built-in classes](https://github.com/RobertoPrevato/DataEntry/wiki/List-of-options-for-built-in-classes).
-
-# Old documentation (update in progress)
-* [How to pass extra parameters to validation and formatting functions](https://github.com/RobertoPrevato/DataEntry/wiki/Passing-parameters).
-* [Reading values from a context](https://github.com/RobertoPrevato/DataEntry/wiki/Reading-values-from-context).
-* [Integration with React](https://github.com/RobertoPrevato/DataEntry/wiki/Integration-with-React).
