@@ -18,7 +18,11 @@ const dataentry = new DataEntry({
     "new-password": {
       validation: function() {
         var confirmation = this.getFieldValue("password-confirmation");
-        return confirmation ? ["required", { name: "equal", params: confirmation, message: "The passwords don't match"}] : ["required"];
+        return confirmation ? ["required", { 
+           name: "equal", 
+           params: confirmation, 
+           message: "The passwords don't match"
+        }] : ["required"];
       },
       trigger: ["password-confirmation"]
     },
