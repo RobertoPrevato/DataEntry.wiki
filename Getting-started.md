@@ -91,3 +91,6 @@ The library is designed to clearly separate functions that do business logic fro
 
 ### Promise based validation
 See the dedicated wiki page, about [validation schema and use of promises](https://github.com/RobertoPrevato/DataEntry/wiki/Promise-based-validation).
+
+### Demos
+[React demo](https://github.com/RobertoPrevato/DataEntry/wiki/Demos).
