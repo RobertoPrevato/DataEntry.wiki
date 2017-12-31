@@ -1,3 +1,5 @@
+This page lists the available options for all built-in classes. Described options should be used when instantiating a DataEntry and are handled by dependent classes.
+
 # Core classes
 ## DataEntry
 ### schema
@@ -93,6 +95,11 @@ Whether to enable implicit constraints (application of constraints rules by matc
 Whether to enable implicit formatting (application of formatting rules by matching name of validation rule).
 * type: bool
 * default: true
+
+### constraintRules
+Additional constraint rules to be defined for an instance of DomBinder.
+* type: object
+* default: undefined
 
 ---
 # Context classes
