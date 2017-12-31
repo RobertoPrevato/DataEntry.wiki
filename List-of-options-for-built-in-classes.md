@@ -1,4 +1,4 @@
-This page lists the available options for all built-in classes. Described options should be used when instantiating a DataEntry and are handled by dependent classes.
+This page lists the available options for all built-in classes. Described options should be used when instantiating a DataEntry and are handled by dependent classes. For example, the `constraintRules` is described below the `DomBinder` class, and it can be passed as option when instantiating a DataEntry, configured to use this kind of binder.
 
 # Core classes
 ## DataEntry
@@ -69,10 +69,16 @@ If specified as a number, it is used to set a timeout with `setTimeout`, when tr
 * default: undefined
 
 ## Validator
-TODO
+### rules
+Additional validation rules to be defined for an instance of Validator (in addition to global validation rules defined in `Validator.Rules`).
+* type: object
+* default: undefined
 
 ## Formatter
-TODO
+### formatRules
+Additional format rules to be defined for an instance of Formatter (in addition to global formatting rules defined in `Formatter.Rules`).
+* type: object
+* default: undefined
 
 ---
 # DOM classes
@@ -83,7 +89,10 @@ Object used to read and write values of fields, by names specified in dataentry 
 * default: undefined
 
 ## DomDecorator
-
+### markStyle
+The style to mark fields in invalid state, or to add information to fields. By default, tooltips are used.
+* type: string
+* default: "tooltips"
 
 ## DomBinder
 ### useImplicitConstraints
