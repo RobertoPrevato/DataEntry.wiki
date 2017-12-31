@@ -56,8 +56,10 @@ If specified, it is used to read and write values by built-in `DomHarvester` and
 * type: object
 * default: undefined
 
-### element _HTMLElement_
+### element
 An `element` for the dataentry is required only by built-in DOM classes: `DomDecorator`, `DomHarvester`, `DomBinder`.
+* type: HTMLElement
+* default: undefined
 
 ## Validator
 TODO
