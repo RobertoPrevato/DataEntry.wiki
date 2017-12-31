@@ -1,4 +1,4 @@
-DataEntry has built-in support for validation triggers between fields. This is useful in many cases: for example when validating fields that affect each other (and the validation rules of each other, depending on their vale).
+DataEntry has built-in support for validation triggers between fields. This is useful in many cases: for example when validating fields that affect each other (and the validation rules of each other, depending on their vale). A trigger is defined in a schema, using an array of property names.
 
 An example is the validation of a new password and password confirmation field:
 ```html
@@ -37,3 +37,35 @@ Note that two fields may trigger each other's validation, DataEntry handle trigg
 
 Examples in a live demo:
 * [Conditional rules](https://robertoprevato.github.io/demos/dataentry/index.html#/conditional-rules).
+
+### Examples
+In the example below, field `a` triggers the validation of field `b`, after its validation. `b` and `c` trigger validation of `a`.
+```js
+    const a = new DataEntry({
+      schema: {
+        a: {
+          validation: function () {
+            aCall++;
+            return ["none"];
+          },
+          trigger: ["b"]
+        },
+        b: {
+          validation: function () {
+            bCall++;
+            return ["none"];
+          },
+          trigger: ["a"]
+        },
+        c: {
+          validation: function () {
+            cCall++;
+            return ["none"];
+          },
+          trigger: ["a"]
+        }
+      },
+      // {...}
+    })
+```
+
