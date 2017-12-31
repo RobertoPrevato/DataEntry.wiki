@@ -76,7 +76,15 @@ Object used to read and write values of fields, by names specified in dataentry 
 * default: undefined
 
 ## DomDecorator
-TODO
+### useImplicitConstraints
+Whether to enable implicit constraints (application of constraints rules by matching name of validation rule).
+* type: bool
+* default: true
+
+### useImplicitFormat
+Whether to enable implicit formatting (application of formatting rules by matching name of validation rule).
+* type: bool
+* default: true
 
 ## DomBinder
 TODO
