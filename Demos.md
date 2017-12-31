@@ -1,6 +1,1 @@
-* [Basic example](https://robertoprevato.github.io/demos/dataentry/index.html)
-* [Conditional rules](https://robertoprevato.github.io/demos/dataentry/conditional-rules.html)
-* [Multiple fields with the same name](https://robertoprevato.github.io/demos/dataentry/multiple-fields.html)
-* [Formatting rules](https://robertoprevato.github.io/demos/dataentry/formatting-rules.html)
-* [Simple example with Angular](https://robertoprevato.github.io/demos/dataentry/angular.html)
-* [Simple example with Knockout](https://robertoprevato.github.io/demos/dataentry/knockout.html)
+* [React demo](https://github.com/RobertoPrevato/DataEntry-React)
