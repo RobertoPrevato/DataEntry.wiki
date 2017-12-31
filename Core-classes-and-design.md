@@ -47,8 +47,8 @@ Programmers who prefer to let other frameworks handle DOM manipulation (such as 
 
 While programmers who don't mind having the library handling DOM manipulation and setting event handlers, can use built-in classes involving DOM manipulation. These built-in methods take care of many chores, such as firing validation of fields on blur, decorating HTML elements according to their state. Built-in classes support proper disposing of resources, removing event handlers and references to objects as necessary, and can be integrated with any framework.
 
-The React demo provided:
-* at [https://github.com/RobertoPrevato/DataEntry-React](https://github.com/RobertoPrevato/DataEntry-React)
+The React demo
+* provided at [https://github.com/RobertoPrevato/DataEntry-React](https://github.com/RobertoPrevato/DataEntry-React)
 * and testable at: [https://robertoprevato.github.io/demos/dataentry/index.html](https://robertoprevato.github.io/demos/dataentry/index.html)
 
 demonstrates that DataEntry can be used with React and similar libraries / frameworks.
