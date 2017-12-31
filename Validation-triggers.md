@@ -66,3 +66,27 @@ In the example below, field `a` triggers the validation of field `b`, after its 
     })
 ```
 
+In the example below, field `a` triggers the validation of fields `b` and `c`.
+```js
+    const a = new DataEntry({
+      schema: {
+        a: {
+          validation: function () {
+            return ["none"];
+          },
+          trigger: ["b", "c"]
+        },
+        b: {
+          validation: function () {
+            return ["none"];
+          }
+        },
+        c: {
+          validation: function () {
+            return ["none"];
+          }
+        }
+      },
+      // {...}
+    })
+```
