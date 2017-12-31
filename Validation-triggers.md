@@ -33,6 +33,7 @@ const dataentry = new DataEntry({
   }, // {...}
 ```
 
+Note that two fields may trigger each other's validation, DataEntry handle triggers to not cause stack overflow. The example above has exactly this case.
+
 Examples in a live demo:
-* [Conditional rules](https://robertoprevato.github.io/demos/dataentry/index.html#/conditional-rules).
 * [Conditional rules](https://robertoprevato.github.io/demos/dataentry/index.html#/conditional-rules).
