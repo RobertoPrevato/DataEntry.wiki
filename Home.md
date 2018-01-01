@@ -10,3 +10,10 @@
 * [Validation triggers and events](https://github.com/RobertoPrevato/DataEntry/wiki/Validation-triggers).
 * [Raised errors](https://github.com/RobertoPrevato/DataEntry/wiki/Errors).
 * [List of options for built-in classes](https://github.com/RobertoPrevato/DataEntry/wiki/List-of-options-for-built-in-classes).
+
+## React demo
+* [Source code in GitHub](https://github.com/RobertoPrevato/DataEntry-React)
+* [Live demo, example form](https://robertoprevato.github.io/demos/dataentry/index.html#/)
+* [Live demo, conditional rules](https://robertoprevato.github.io/demos/dataentry/index.html#/conditional-rules)
+* [Live demo, formatting rules](https://robertoprevato.github.io/demos/dataentry/index.html#/formatting-rules)
+* [Live demo, dynamic number of fields](https://robertoprevato.github.io/demos/dataentry/index.html#/multiple-fields)
