@@ -2,7 +2,6 @@
 * [Promise based validation](https://github.com/RobertoPrevato/DataEntry/wiki/Promise-based-validation).
 * [Dependencies](https://github.com/RobertoPrevato/DataEntry/wiki/Dependencies).
 * [Core classes and design](https://github.com/RobertoPrevato/DataEntry/wiki/Core-classes-and-design).
-* [Demos](https://github.com/RobertoPrevato/DataEntry/wiki/Demos).
 * How to [implement localization of error messages](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-localization).
 * [How to implement validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules).
 * [How to implement formatting rules](https://github.com/RobertoPrevato/DataEntry/wiki/Formatting).
