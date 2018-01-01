@@ -150,6 +150,8 @@ schema: {
 },
 ```
 
+By design, formatting of values is applied after successful validation, and since validation may require AJAX requests, it's highly recommended to use the default settings (firing validation on field blur), and avoid validation and formatting while the user is typing (i.e. firing validation on a keyboard event).
+
 ---
 # Context classes
 ## ContextHarvester
