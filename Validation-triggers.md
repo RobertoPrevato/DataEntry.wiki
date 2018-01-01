@@ -146,9 +146,13 @@ Imagine to implement an input field for amount, and needing to format its value 
 | IT      | 2.120.000,80    |
 | EN-US   | 2,120,000.80    |
 
+As a side note, for such scenario, the [`Intl` API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) can be used to implement formatting.
+
 Imagine to implement formatting as the user is typing, for example: as the user types "2120", the input value is automatically formatted to: "2 120", while the field is still focused and being edited.
 
 This scenario creates great complications in handling the selection range of the input element: because setting an input.value while the user is typing works only if the selection is at the end of the string the user is typing (i.e. while the user is typing), but if the user selects a previous portion of the string to _add_ something, then the selection jumps at the end of the string after setting `input.value`, if not handled otherwise. 
 While `selectionStart`, `selectionEnd` and `setSelectionRange` members of `HTMLElement` _can_ be used to handle this situation and restore the selection when formatting causes a change in the string length, in practice it's extremely uncomfortable to do so, except for the simplest use cases. If the resulting string of formatting has the same length of the original string (e.g. toLowerCase(); toUpperCase()); then `setSelectionRange` can be easily used to keep the selection after editing; but for all cases in which the length of a string may vary, like in the case of numbers, then the operation is not trivial and there is not a single one-size-fits-all solution. An handler to restore selection should be specified for each validation rule and depending on how the formatting affects the length of the string being formatted.
 
 Another, minor, complication caused by firing validation on keyboard event, is that validation rules may involve AJAX requests and validation would then require throttling, to avoid shooting the server with several requests, generally useless.
+
+Therefore, it's recommended to use the default settings and fire validation on `blur` event.
