@@ -110,6 +110,46 @@ Additional constraint rules to be defined for an instance of DomBinder.
 * type: object
 * default: undefined
 
+### events
+Additional event handlers for an instance of DomBinder. Event handlers are attached to the dataentry `element`, and removed when the dataentry `dispose` method is called.
+* type: object
+* default: undefined
+
+Example:
+```js
+events: {
+  "change #foo": function (e) {},
+  "focus .something": function (e) {}
+}
+```
+
+### validationEvent
+Let specify which event should fire validation for the dataentry. If not specified, the global setting DomBinder.validationEvent is used ("blur"). If a validationEvent is specified for a field, it overrides these two settings.
+* type: string
+* default: "blur"
+
+Example: specifying a validation event for a field
+```js
+schema: {
+  foo: ["required"],
+  ufo: { 
+    validation: ["none"], 
+    validationEvent: "keyup" 
+  }
+},
+```
+
+Example: specifying multiple events to fire validation for a field:
+```js
+schema: {
+  foo: ["required"],
+  ufo: { 
+    validation: ["none"], 
+    validationEvent: "blur, custom" // fire validation on event "blur" and "custom"
+  }
+},
+```
+
 ---
 # Context classes
 ## ContextHarvester
