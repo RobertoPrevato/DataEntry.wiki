@@ -7,6 +7,6 @@
 * [How to implement validation rules](https://github.com/RobertoPrevato/DataEntry/wiki/Implementing-validation-rules).
 * [How to implement formatting rules](https://github.com/RobertoPrevato/DataEntry/wiki/Formatting).
 * [Constraints, and how to implement constraint rules](https://github.com/RobertoPrevato/DataEntry/wiki/Constraints).
-* [Validation triggers](https://github.com/RobertoPrevato/DataEntry/wiki/Validation-triggers).
+* [Validation triggers and events](https://github.com/RobertoPrevato/DataEntry/wiki/Validation-triggers).
 * [Raised errors](https://github.com/RobertoPrevato/DataEntry/wiki/Errors).
 * [List of options for built-in classes](https://github.com/RobertoPrevato/DataEntry/wiki/List-of-options-for-built-in-classes).
