@@ -16,3 +16,10 @@
 * [Live demo, conditional rules](https://robertoprevato.github.io/demos/dataentry/index.html#/conditional-rules).
 * [Live demo, formatting rules](https://robertoprevato.github.io/demos/dataentry/index.html#/formatting-rules).
 * [Live demo, dynamic number of fields](https://robertoprevato.github.io/demos/dataentry/index.html#/multiple-fields).
+
+## Vue.js demo
+* [Source code in GitHub](https://github.com/RobertoPrevato/DataEntry-Vue.js).
+* [Live demo, example form](https://robertoprevato.github.io/demos/dataentry-vuejs/index.html#/).
+* [Live demo, conditional rules](https://robertoprevato.github.io/demos/dataentry-vuejs/index.html#/conditional-rules).
+* [Live demo, formatting rules](https://robertoprevato.github.io/demos/dataentry-vuejs/index.html#/formatting-rules).
+* [Live demo, dynamic number of fields](https://robertoprevato.github.io/demos/dataentry-vuejs/index.html#/multiple-fields).
