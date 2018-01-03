@@ -1,4 +1,4 @@
-DataEntry has built-in support for validation triggers between fields. This is useful in many cases: for example when validating fields that affect each other (and the validation rules of each other, depending on their vale). A trigger is defined in a schema, using an array of property names.
+DataEntry has built-in support for validation triggers between fields. This is useful in many cases: for example when validating fields that affect each other (and the validation rules of each other, depending on their value). A trigger is defined in a schema, using an array of property names.
 
 An example is the validation of a new password and password confirmation field:
 ```html
